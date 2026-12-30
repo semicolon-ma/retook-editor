@@ -76,6 +76,12 @@ def speaker(P, note=("A stand-in drawing:", "your own video goes here"), cut=Fal
     face(P, n / 30)
 
 
+def silent(P):
+    """assets/blank.mp4: nobody is filmed (the Mascot style). The shared builder wants a picture track all the same"""
+    n = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{P}/assets/voice.wav"], capture_output=True, text=True).stdout)
+    run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0xECEFE6:s=108x192:r=30:d={n + .1:.3f}", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "veryfast", f"{P}/assets/blank.mp4")
+
+
 def clip(P, lines, name="", role=""):
     """what podcast.py cut writes for a clip: one shot per line, a little closer every second time, and the colours"""
     head = [round(CX - 105 * KK), HEAD["t"], round(CX + 105 * KK), HEAD["b"]]

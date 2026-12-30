@@ -8,7 +8,7 @@ FRAMES = (("dark", "-dark"), ("light", "-light"))
 
 def stills(name, root, studio):
     """[(label, file), ...]: one still per scene, a third of a second before it goes"""
-    P = f"{root}/{name}"; d = P + "/build/sheet"; b = [x for x in json.load(open(P + "/build/beats.json"))["beats"] if x["type"] == "scene"]; ts = [round(x["t1"] - .32, 3) for x in b]; shutil.rmtree(d, ignore_errors=True)
+    P = f"{root}/{name}"; d = P + "/build/sheet"; beats = json.load(open(P + "/build/beats.json"))["beats"]; b = [x for x in beats if x["type"] == "scene"] or [x for x in beats if x["label"].startswith("end of ")]; ts = [round(x["t1"] - .32, 3) for x in b]; shutil.rmtree(d, ignore_errors=True)
     r = subprocess.run([studio + "/slot", f"cd '{P}' && $S/scripts/hf.sh snapshot --at {','.join(map(str, ts))} --no-end --describe false -o build/sheet"], capture_output=True, text=True)
     if r.returncode: raise SystemExit(name + r.stdout[-800:] + r.stderr[-400:])
     f = {round(float(x.split("-at-")[1][:-5]), 2): x for x in glob.glob(d + "/frame-*.png")}; print(name, len(f), "stills", flush=True); return [(x["label"], f.get(round(t, 2))) for x, t in zip(b, ts)]
@@ -43,4 +43,5 @@ def make(jobs, root, studio):
         mv = dict(zip(MV.S, [f for _, f in many("red-stage-moving", 6)])); th = [("Startup wins and losses", ("startup",)), ("PostHog, Expo, OneSignal and Sentry", ("tools", "posthog", "expo", "onesignal", "sentry")), ("AI and tech news", ("news",)), ("CTO journeys and stories", ("cto",))]
         sheet([(t, [(n, f) for n, f in mv.items() if n.split("-")[0] in k]) for t, k in th], red + "moving.jpg", 7, 360, board)
     if "red-stage-podcast" in got: sheet([("", got["red-stage-podcast"][:10])], pod + "drawings.jpg", 5, 420, (0, 300, 1080, 1400), False)
+    if "mascot" in got: sheet([("", got["mascot"][:2])], f"{studio}/styles/mascot/poses.jpg", 2, 840, (50, 680, 1030, 1480), False)
     if all(f"daylight-{k}" in got for k in range(6)): sheet([("", many("daylight", 6))], day + "pictures.jpg", 6, 300, (0, 200, 1080, 1200), False, "#121437")

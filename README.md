@@ -21,19 +21,20 @@
 
 ## This copy: Retook Editor
 
-A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here, plus three new styles, videos in Arabic and Darija, and more tools in [studio/](studio/README.md).
+A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here, plus four new styles, videos in Arabic and Darija, and more tools in [studio/](studio/README.md).
 
-### Three new styles
+### Four new styles
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><b>Red Stage</b><br><br><img src="studio/media/red-stage.gif" width="100%" alt="Red Stage: a black stage with an email that gets a stamp, a line cut in two, a card that turns from red to green and a glowing red map, each above a speaker in a window."><br><br>Explain, teach or list something<br><i>Arabic, English and other languages</i><br><a href="studio/styles/red-stage/STYLE.md">Guide</a> · <a href="studio/styles/red-stage/scenes-dark.jpg">all pictures</a></td>
-<td align="center" valign="top" width="33%"><b>Red Stage Podcast</b><br><br><img src="studio/media/red-stage-podcast.gif" width="100%" alt="Red Stage Podcast: a speaker with big captions, then full pages with a red mountain, stairs and a tree with red roots while the words appear."><br><br>Turn a long episode into short clips<br><i>English; Arabic is still new</i><br><a href="studio/styles/red-stage-podcast/STYLE.md">Guide</a> · <a href="studio/styles/red-stage-podcast/drawings.jpg">drawings</a></td>
-<td align="center" valign="top" width="33%"><b>Daylight</b><br><br><img src="studio/media/daylight.gif" width="100%" alt="Daylight: a pale wall in sunlight with a sum about three homes, a phone ringing at night, a person with four hats and a house full of tools, above a speaker in an arched door."><br><br>For hosts and small companies<br><i>French</i><br><a href="studio/styles/daylight/STYLE.md">Guide</a> · <a href="studio/styles/daylight/pictures.jpg">all pictures</a></td>
+<td align="center" valign="top" width="25%"><b>Red Stage</b><br><br><img src="studio/media/red-stage.gif" width="100%" alt="Red Stage: a black stage with an email that gets a stamp, a line cut in two, a card that turns from red to green and a glowing red map, each above a speaker in a window."><br><br>Explain, teach or list something<br><i>Arabic, English and other languages</i><br><a href="studio/styles/red-stage/STYLE.md">Guide</a> · <a href="studio/styles/red-stage/scenes-dark.jpg">all pictures</a></td>
+<td align="center" valign="top" width="25%"><b>Red Stage Podcast</b><br><br><img src="studio/media/red-stage-podcast.gif" width="100%" alt="Red Stage Podcast: a speaker with big captions, then full pages with a red mountain, stairs and a tree with red roots while the words appear."><br><br>Turn a long episode into short clips<br><i>English; Arabic is still new</i><br><a href="studio/styles/red-stage-podcast/STYLE.md">Guide</a> · <a href="studio/styles/red-stage-podcast/drawings.jpg">drawings</a></td>
+<td align="center" valign="top" width="25%"><b>Daylight</b><br><br><img src="studio/media/daylight.gif" width="100%" alt="Daylight: a pale wall in sunlight with a sum about three homes, a phone ringing at night, a person with four hats and a house full of tools, above a speaker in an arched door."><br><br>For hosts and small companies<br><i>French</i><br><a href="studio/styles/daylight/STYLE.md">Guide</a> · <a href="studio/styles/daylight/pictures.jpg">all pictures</a></td>
+<td align="center" valign="top" width="25%"><b>Mascot</b><br><br><img src="studio/media/mascot.gif" width="100%" alt="Mascot: a small robot points at a stack of ten books, one opens into a page, the page becomes twelve and they close into a thick book, under words that turn dark when they are said."><br><br>Explain one thing without filming<br><i>English, French and other languages in Latin letters</i><br><a href="studio/styles/mascot/STYLE.md">Guide</a> · <a href="studio/styles/mascot/poses.jpg">poses</a></td>
 </tr>
 </table>
 
-<sub>The person is a drawing, so that nobody real is in this repository. In your video, it is you.</sub>
+<sub>The person is a drawing, so that nobody real is in this repository. In your video, it is you. The robot is a stand-in too: bring your own mascot.</sub>
 
 ### How to use them
 
@@ -54,6 +55,7 @@ For better captions in Arabic and Darija, add `--arabic` to the last line. The i
 **2. Film yourself.**
 - **Red Stage:** hold the phone sideways, or stand further back, with a little space above your head.
 - **Daylight:** hold the phone upright.
+- **Mascot:** nothing to film. Write what should be said, or let Claude write it.
 - **Podcast:** the whole episode as one file, best in 4K. One microphone per person helps.
 
 You can repeat a sentence as often as you like: the best take is kept.
@@ -65,12 +67,14 @@ You can repeat a sentence as often as you like: the best take is kept.
 | an explainer | `Edit ~/Downloads/my-video.mov as Red Stage, dark` (or `light`) |
 | clips from a podcast | `Clip this podcast in Red Stage: ~/Downloads/episode.mp4` |
 | a video for hosts, in French | `Edit ~/Downloads/my-video.mov as Daylight` |
+| a video without filming | `Make a Mascot video from this script: ...` |
+| the same with your own figure and colour | `Use my mascot ~/Downloads/fox.png and the colour #E4572E` |
 | a real web page as proof | `Show the page https://... when I say the number` |
 | a change | `Make the first title shorter` |
 
 **4. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-videos/projects/<name>/finals`. Nothing is posted without your yes.
 
-**No video yet?** [Try a style with the drawn speaker](studio/examples/README.md).
+**No video yet?** [Try a style with a drawn speaker](studio/examples/README.md).
 
 **Want to help?** Report a problem in [Issues](https://github.com/semicolon-ma/retook-editor/issues), or read [how we work together](studio/CONTRIBUTING.md): everybody can improve the tool, and a check makes sure the look of a style does not change by accident.
 

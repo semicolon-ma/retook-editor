@@ -1,12 +1,13 @@
 # The studio
 
-Three more editing styles for this editor, videos in Arabic, graphics that move like a camera, and the checks that keep a style looking the same. Everything here is an addition: the rest of the repository is the open-source editor [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), where only `README.md` and `SKILL.md` got a short pointer to this folder.
+Four more editing styles for this editor, videos in Arabic, graphics that move like a camera, and the checks that keep a style looking the same. Everything here is an addition: the rest of the repository is the open-source editor [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), where only `README.md` and `SKILL.md` got a short pointer to this folder.
 
 | say | you get | guide |
 |---|---|---|
 | "edit it as **Red Stage**" (dark or light) | a calm explainer in black, white and red: the idea drawn on a stage at the top, the speaker in a window at the bottom. Arabic by default, English and other Latin languages too | [styles/red-stage](styles/red-stage/STYLE.md) |
 | "clip this podcast in **Red Stage**" | a full episode in, several upright clips out: every word on screen, a drawing when a line describes something | [styles/red-stage-podcast](styles/red-stage-podcast/STYLE.md) |
 | "edit it as **Daylight**" | a bright explainer in French: a wall in daylight, one drawn scene per idea, the speaker in an arched door that opens. 54 pictures about short-stay rentals and running a small company | [styles/daylight](styles/daylight/STYLE.md) |
+| "make a **Mascot** video from this script" | nobody is filmed: a small figure explains one thing, with a voice made on your Mac or your own recording. Bring your own mascot and your own colour; a robot stands in until then | [styles/mascot](styles/mascot/STYLE.md) |
 
 ![Red Stage](styles/red-stage/scenes-dark.jpg)
 
@@ -46,12 +47,14 @@ For Claude, and for anybody who wants to do it by hand. Run every command throug
 9. **Final:** `studio/final <name>`. Nothing is ever posted without the person's yes.
    The quality check at the end was made for the editor's own styles. `bq_speaker`, `bq_graphics` and `bq_captions` often say FAIL here: the speaker stands in a window, the pictures come to rest, and it cannot read Arabic. Judge those three with your own eyes; every other FAIL is real.
 
-A project needs `assets/wide.mp4`, `assets/voice.wav`, `build/words.cut.json`, `build/lines.json` and `build/face.json`. Titles, captions and cards stay between y 220 and 1440, clear of the buttons of Instagram, TikTok and YouTube.
+The **Mascot** style has no take to cut: a script instead of steps 2 to 5, see its guide.
+
+A project with a speaker needs `assets/wide.mp4`, `assets/voice.wav`, `build/words.cut.json`, `build/lines.json` and `build/face.json`. Titles, captions and cards stay between y 220 and 1440, clear of the buttons of Instagram, TikTok and YouTube.
 
 ## What is where
 | here | what |
 |---|---|
-| `styles/` | the three styles: guide, builder, drawings, overview pictures |
+| `styles/` | the four styles: guide, builder, drawings, overview pictures |
 | `kit/` | what they share: the kit for Arabic and Latin videos with its fonts, [how to plan](kit/PLAN.md), [how things move](kit/MOTION.md), [one page that stays](kit/STORYBOARD.md) |
 | `sounds/` | the sound list and its downloader ([README](sounds/README.md)) |
 | `examples/` | one worked example per style |
@@ -72,7 +75,7 @@ A project needs `assets/wide.mp4`, `assets/voice.wav`, `build/words.cut.json`, `
 3D objects in Red Stage: [tools/three](tools/three/README.md).
 
 ## Your own style
-Don't change these three: add one. Keep it in a folder of your own (then it stays private) or offer it here ([CONTRIBUTING.md](CONTRIBUTING.md)). `studio/measure` turns reels whose editing you like into numbers to start from. Copy a way of editing, never a person: not their name, face, logo or footage.
+Don't change these four: add one. Keep it in a folder of your own (then it stays private) or offer it here ([CONTRIBUTING.md](CONTRIBUTING.md)). `studio/measure` turns reels whose editing you like into numbers to start from. Copy a way of editing, never a person: not their name, face, logo or footage.
 
 ## Update
 ```bash

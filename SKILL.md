@@ -10,8 +10,8 @@ for tomorrow", "выложи", "опубликуй", "запланируй"), fo
 the finished video, also for a reel edited elsewhere. It starts with a dry run that sends nothing
 (`scripts/publish_prep.py`) and posts only after the user's yes on the preview. For editing alone, skip Zernio.
 
-**The studio.** This copy has three more styles, videos in Arabic and a look check, all in `studio/`. Read [studio/README.md](studio/README.md)
-first when the user says "Red Stage" (also for podcast clips) or "Daylight", wants a video in Arabic or Darija, graphics that move like a camera, a real web
+**The studio.** This copy has four more styles, videos in Arabic and a look check, all in `studio/`. Read [studio/README.md](studio/README.md)
+first when the user says "Red Stage" (also for podcast clips), "Daylight" or "Mascot" (a script and a drawn figure, nobody filmed), wants a video in Arabic or Darija, graphics that move like a camera, a real web
 page as proof, a style measured from other reels, or a change to one of these styles. Its commands run through `studio/run`, and videos go to the user's own folder.
 
 **Updates.** Once per session, before the first job, run `bash $S/scripts/update_check.sh`

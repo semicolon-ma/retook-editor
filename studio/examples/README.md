@@ -1,11 +1,11 @@
 # The worked examples
 
-One short video per style, with a drawn speaker and a voice of your Mac, so you can try a style without filming. The messages, numbers and people in them are made up.
+One short video per style, with a drawn speaker (in Mascot: a drawn figure) and a voice of your Mac, so you can try a style without filming. The messages, numbers and people in them are made up.
 
 ```bash
 name=red-stage; mkdir -p ~/retook-videos/projects/example-$name && cp ~/retook-editor/studio/examples/$name/reel.py ~/retook-videos/projects/example-$name/ && ~/retook-editor/studio/look example-$name
 ```
-`name` is `red-stage`, `red-stage-podcast` or `daylight`; with a folder of your own (`setup.sh --home`) use that instead of `~/retook-videos`. It makes stills of every scene. The video, small and with sound:
+`name` is `red-stage`, `red-stage-podcast`, `daylight` or `mascot`; with a folder of your own (`setup.sh --home`) use that instead of `~/retook-videos`. It makes stills of every scene. The video, small and with sound:
 
 ```bash
 ~/retook-editor/studio/slot 'cd $RETOOK_HOME/projects/example-red-stage && python3 $S/scripts/finals.py preview --batch build/preview.json'
@@ -17,6 +17,8 @@ It lands in `projects/example-red-stage/finals/`.
 - `L` = `json.load(open(P + "/build/lines.json"))`;
 - `head=` = where the head is in your take;
 - a `build/preview.json` like the one the example wrote.
+
+For **Mascot** there is no take: `styles/mascot/STYLE.md`, "Making a reel", says how a script becomes the voice, and how to bring your own figure.
 
 Each example shows the plan of its video at the top, line by line.
 

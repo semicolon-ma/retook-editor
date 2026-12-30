@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do the styles still look as approved? Builds every scene, ready picture and moving graphic of the three styles with a drawn speaker and compares the pages with tests/looks.json (the first time under a minute, then a few seconds).
+"""Do the styles still look as approved? Builds every scene, ready picture and moving graphic of the four styles with a drawn speaker and compares the pages with tests/looks.json (the first time under a minute, then a few seconds).
     studio/looks                       compare; the changed scenes are named, exit code 1 when there is one
     studio/looks daylight              only the pages with this word in their name
     studio/looks --pictures            also make the overview pictures again (styles/*/*.jpg; a few minutes), to look at a change
@@ -12,12 +12,13 @@ if flags - {"--save", "--pictures"}: raise SystemExit(__doc__)
 J = [("red-stage-scenes-dark", "red-stage-scenes", {"KT": "dark"}), ("red-stage-scenes-light", "red-stage-scenes", {"KT": "light"}), ("red-stage-more-dark", "red-stage-more", {"KT": "dark"}), ("red-stage-more-light", "red-stage-more", {"KT": "light"}), ("red-stage-more-english", "red-stage-more", {"KL": "en"}), ("red-stage-counts", "red-stage-counts", {})]
 J += [(f"red-stage-pictures-{k}", "red-stage-pictures", {"KS": str(k)}) for k in range(2)] + [(f"red-stage-moving-{k}", "red-stage-moving", {"KS": str(k)}) for k in range(7)] + [("red-stage-podcast", "red-stage-podcast", {})] + [(f"daylight-{k}", "daylight", {"KS": str(k)}) for k in range(6)]
 J += [("red-stage-scenes-calm", "red-stage-scenes", {"MOTION": "calm"}), ("red-stage-podcast-calm", "red-stage-podcast", {"MOTION": "calm"}), ("daylight-calm", "daylight", {"MOTION": "calm"})]
+J += [("mascot", "mascot", {}), ("mascot-calm", "mascot", {"MOTION": "calm"}), ("mascot-brand-calm", "mascot", {"KC": "#C2410C", "MOTION": "calm"})]
 J = [j for j in J if not args or any(a in j[0] for a in args)]
 
 
 def page(j):
     """the page of one job, one piece a line, without what differs from computer to computer (folders, sound files)"""
-    name, src, env = j; P = f"{base.ROOT}/{name}"; r = subprocess.run([sys.executable, f"{HERE}/pages/{src}.py"], env={**{k: v for k, v in os.environ.items() if k not in ("KT", "KL", "KS", "MOTION")}, **env, "LOOK_PAGE": name, "AR_DRAFT": "1", "PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True)
+    name, src, env = j; P = f"{base.ROOT}/{name}"; r = subprocess.run([sys.executable, f"{HERE}/pages/{src}.py"], env={**{k: v for k, v in os.environ.items() if k not in ("KT", "KL", "KS", "KC", "MOTION", "MASCOT_COLOR")}, **env, "LOOK_PAGE": name, "AR_DRAFT": "1", "PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True)
     if r.returncode: return name, None, (r.stdout + r.stderr)[-900:]
     t = open(P + "/index.html", encoding="utf8").read().replace(base.ROOT, "@"); t = re.sub(r"<audio\b.*?(</audio>|/>|>)", "", t, flags=re.S); return name, [x for x in re.split(r"\n|(?=<div id=)", t) if x.strip()], None
 
