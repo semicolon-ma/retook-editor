@@ -9,7 +9,7 @@ the pages are drawn by the style Red Stage itself (../red-stage/): near-black wi
     B = K.story(13.8, 21.8, {"a": (svg, 312, 460), ...})          # one page that stays: parts are added, make room, hide and come back while the view moves (../red-stage/STYLE.md, "One page that stays")
     K.stairs(...) K.roots(...) K.paper(...) K.heroes(...) K.bulb(...) K.lasts(...)      # drawings made for podcast lines; K.vec(t0, t1, draw, "label") for a new one"""
 import os, re, sys
-sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "red-stage")]
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.environ.get("STUDIO") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."), "styles", "red-stage")]
 from premium import *            # noqa: F401,F403
 import redstage as BL
 import drawings as DW

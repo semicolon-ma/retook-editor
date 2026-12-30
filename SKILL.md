@@ -12,7 +12,10 @@ the finished video, also for a reel edited elsewhere. It starts with a dry run t
 
 **The studio.** This copy has four more styles, videos in Arabic and a look check, all in `studio/`. Read [studio/README.md](studio/README.md)
 first when the user says "Red Stage" (also for podcast clips), "Daylight" or "Mascot" (a script and a drawn figure, nobody filmed), wants a video in Arabic or Darija, graphics that move like a camera, a real web
-page as proof, a style measured from other reels, or a change to one of these styles. Its commands run through `studio/run`, and videos go to the user's own folder.
+page as proof, a style measured from other reels, or a change to one of these styles. Its commands run through `studio/run`, and videos go to the user's private folder.
+
+**The user's own things** are in their private folder: `private/` here, or where `studio/private` says. When it has a `NOTES.md`, read that first, before any video: it names their own styles (`styles/`), logos and pictures (`assets/`),
+examples they like (`references/`) and their rules. When they give you such a thing, save it there and write a line in `NOTES.md`. Never copy anything from it into the public part, never commit it here, and never go around the check that stops a push.
 
 **Updates.** Once per session, before the first job, run `bash $S/scripts/update_check.sh`
 (silent when current). If it prints a line, tell the user; `scripts/update.sh` updates when they agree.

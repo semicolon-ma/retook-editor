@@ -5,7 +5,7 @@
 Write the new "gap" (seconds of silence after a line) in script.json first. Rewrites assets/voice.wav, assets/blank.mp4, build/lines.json, build/words.cut.json."""
 import json, os, subprocess as sp, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "kit")); import where  # noqa: E402
+sys.path.insert(0, os.path.join(os.environ.get("STUDIO") or os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", ".."), "kit")); import where  # noqa: E402
 P = os.path.abspath(where.project(sys.argv[1])); J = lambda n: os.path.join(P, "build", n); V = os.path.join(P, "assets", "voice.wav"); SR = 48000
 S, L, W = json.load(open(os.path.join(P, "script.json"))), json.load(open(J("lines.json"))), json.load(open(J("words.cut.json")))
 a = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", V, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32); out, add, cut, by = [], 0.0, 0, []

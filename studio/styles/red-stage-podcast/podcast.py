@@ -19,7 +19,7 @@ people.json: {"p1": {"name": "...", "role": "...", "part": "host"}, "p2": {"name
 import argparse, glob, json, math, os, re, subprocess, sys, wave
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kit"))
+sys.path.insert(0, os.path.join(os.environ.get("STUDIO") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."), "kit"))
 import where
 G, PROJ, SK = where.HOME, where.PROJECTS, where.SKILL
 MODELS = os.path.join(SK, "library", "models"); W, H, FPS, HOP = 1080, 1920, 30, .1          # HOP: the picture is looked at 10 times a second

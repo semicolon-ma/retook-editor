@@ -37,8 +37,8 @@ You are then its owner. Give it a name that describes the look, not a person.
 ## Never in the repository
 - **Footage, voices, finished videos**, or pictures of real people: also not a frame of them in a test or an overview. Use the drawn speaker.
 - **Names, numbers and stories of a person, a client or a company**, except the product logos the drawings already have. Examples are made up and say so.
-- **Your mascot.** The Mascot style ships a robot that belongs to nobody. Yours, its voice settings and the drawings of your product stay in your own folder.
+- **Your mascot.** The Mascot style ships a robot that belongs to nobody. Yours, its voice settings and the drawings of your product stay in your private folder.
 - **Keys and passwords.** Sound files: most come from Mixkit, whose licence allows using them in a video but not passing the files on.
 - **Somebody else's brand or face** as a style. A way of editing can be learned from anybody; a person cannot be copied.
 
-Your own videos, preferences and private styles live in your own folder (`~/retook-videos`), outside git.
+Your own videos, preferences, references and styles live in your private folder (`private/`), which git ignores. Put your names in its `never-public.txt`: a check then stops a commit or a push that has one of them ([how it works](README.md#what-stays-private)). Never go around it with `--no-verify`.

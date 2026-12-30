@@ -12,7 +12,7 @@ LIMIT = {"drawn": 5.0, "jump": 32.0, "word": 2.0, "still": (18, 45), "busy": 18,
 
 
 def main(name, video=None, out=None):
-    if not os.path.isabs(name): sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "kit")); import where; name = where.project(name)
+    if not os.path.isabs(name): sys.path.insert(0, os.path.join(os.environ.get("STUDIO") or os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", ".."), "kit")); import where; name = where.project(name)
     P = name; q = json.load(open(f"{P}/build/pictures.json"))
     video = video or max(glob.glob(f"{P}/finals/*(preview).mp4"), key=os.path.getmtime); out = out or f"{P}/build/judge"; os.makedirs(out, exist_ok=True); [os.remove(x) for x in glob.glob(f"{out}/*.jpg")]
     if not glob.glob(f"{P}/finals/*") and not video: raise SystemExit("no preview yet")

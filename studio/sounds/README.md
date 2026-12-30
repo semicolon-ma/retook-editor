@@ -1,6 +1,6 @@
 # Sounds for motion graphics and talking-head videos
 
-161 sounds in 30 families: 133 new ones here, the rest from the editor's own library. The files are not in this repository (the licence does not allow it): `setup.sh` downloads them to your own folder. `manifest.json` lists them with source, licence and level.
+161 sounds in 30 families: 133 new ones here, the rest from the editor's own library. The files are not in this repository (the licence does not allow it): `setup.sh` downloads them to your private folder. `manifest.json` lists them with source, licence and level.
 
 | Family | Use it when | Versions |
 |---|---|---|

@@ -72,7 +72,32 @@ You can repeat a sentence as often as you like: the best take is kept.
 | a real web page as proof | `Show the page https://... when I say the number` |
 | a change | `Make the first title shorter` |
 
-**4. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-videos/projects/<name>/finals`. Nothing is posted without your yes.
+**4. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-editor/private/projects/<name>/finals`. Nothing is posted without your yes.
+
+### Make it yours
+
+You have a **private folder** for everything that is only yours: `~/retook-editor/private`. The setup makes it. Git ignores it, so your logo, your references and your videos never become part of this public repository, also when you send us an improvement.
+
+| you want | say |
+|---|---|
+| your logo or pictures in your videos | `Save ~/Downloads/logo.svg in my private folder and show it on the last page` |
+| a look you like | `Save these three reels as references and make a style like them: ...` |
+| your own version of a style | `Make my own style from Mascot, with my figure and the colour #0F9D58` |
+| a rule for every video | `Remember for all my videos: never use blue` |
+| your names kept safe | `Add "My Company" to the words that must never go public` |
+
+| in the folder | what |
+|---|---|
+| `assets/`, `mascot/` | logo, pictures, fonts; your own figure for the Mascot style |
+| `references/` | reels, screenshots or a brand guide to learn from |
+| `styles/` | your own styles ([how they work](studio/README.md#your-own-style)) |
+| `projects/` | your videos |
+| `NOTES.md` | what Claude reads first about you and your videos |
+| `never-public.txt` | names that a check looks for before every commit and push. It stops when it finds one |
+
+**Keep a copy.** The folder is only on your computer, inside the folder of the tool: when you delete the tool, you delete it too. Say `Back up my private folder to a private repository`. Videos and voices are too big for that; copy those yourself.
+
+**Installed before 30 December 2026?** Your things stay in `~/retook-videos`, and everything works as before. Run `~/retook-editor/studio/private` once to add the new parts.
 
 **No video yet?** [Try a style with a drawn speaker](studio/examples/README.md).
 

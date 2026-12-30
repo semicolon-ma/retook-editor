@@ -25,7 +25,7 @@ bash ~/retook-editor/studio/setup.sh --cutout
 ```
 
 - Without `--cutout` it downloads 2.4 GB less, but Red Stage needs it for its final look (the head comes out over the window's edge). `--arabic` adds the Arabic speech model (2.4 GB). It is safe to run again.
-- **Your own folder is separate**: videos, preferences and downloads go to `~/retook-videos` (or `--home <folder>`), never into the repository. So you can update or share the tool without sharing your footage.
+- **Your private folder**: your styles, assets, references, videos, preferences and the downloads go to `~/retook-editor/private`, which git ignores (or to another place: `--home <folder>`). So you can update or share the tool without sharing what is yours. An older setup keeps its `~/retook-videos`.
 - Then open Claude Code and say: "edit ~/Downloads/my-video.mov as Red Stage".
 
 Your computer does the work. No footage is uploaded by the studio tools. The editor's own B-roll checks can use Google Gemini when you give it a key: they then send frames to Google. The studio styles do not need them.
@@ -34,9 +34,9 @@ Your computer does the work. No footage is uploaded by the studio tools. The edi
 Each style has a worked example with a drawn speaker and a voice of your Mac: [examples/README.md](examples/README.md).
 
 ## A new video
-For Claude, and for anybody who wants to do it by hand. Run every command through `studio/run '<command>'` (or `studio/run <<'CMD'` ... `CMD`): it sets the right Python and models, `$S` (the editor), `$STUDIO` (this folder), `$RETOOK_HOME` (your folder). `$P` below is `$RETOOK_HOME/projects/<name>`.
+For Claude, and for anybody who wants to do it by hand. Run every command through `studio/run '<command>'` (or `studio/run <<'CMD'` ... `CMD`): it sets the right Python and models, `$S` (the editor), `$STUDIO` (this folder), `$RETOOK_HOME` (the private folder). `$P` below is `$RETOOK_HOME/projects/<name>`.
 
-1. **The person's wishes first:** `studio/run 'python3 $S/scripts/taste.py prompt'`. They are saved in their own folder. Then read the style's `STYLE.md` and `kit/PLAN.md`.
+1. **The person's wishes first:** `studio/run 'python3 $S/scripts/taste.py prompt'`. And `$RETOOK_HOME/NOTES.md`: their rules, own styles, assets and references. Then read the style's `STYLE.md` and `kit/PLAN.md`.
 2. **Cut the take** with the editor's own steps (`../SKILL.md`, "Pipeline", steps 1 to 3): the best take of each line, pauses out. For a take in several pieces, `recipes/clean-os/assemble.py` makes `assets/wide.mp4` and `assets/voice.wav` from a cut list. The footage is never recoloured.
 3. **The words, from the finished voice:** `studio/run 'python3 $S/scripts/transcribe.py $P/assets/voice.wav --out $P/build/words.cut.json --backend mlx --lang en'`. Correct names, foreign words and numbers by hand. Always `--backend mlx`: the other one downloads a second model.
 4. **The lines:** `build/lines.json`, one entry per spoken line, times in seconds: `[{"line": 1, "a": 0.11, "b": 2.26, "text": "..."}, ...]`.
@@ -71,19 +71,43 @@ A project with a speaker needs `assets/wide.mp4`, `assets/voice.wav`, `build/wor
 | `studio/measure <study> <video> ...` | measures the edit of finished reels: cuts, captions, pace, colours ([details](tools/measure/README.md)) |
 | `studio/sharpen <picture>` | makes a small still picture larger and sharp. Not for faces or text ([rules](tools/sharpen/README.md)) |
 | `studio/looks` | do the styles still look as approved? |
+| `studio/private` | makes your private folder, or adds what is missing, and says where it is |
 
 3D objects in Red Stage: [tools/three](tools/three/README.md).
 
 ## Your own style
-Don't change these four: add one. Keep it in a folder of your own (then it stays private) or offer it here ([CONTRIBUTING.md](CONTRIBUTING.md)). `studio/measure` turns reels whose editing you like into numbers to start from. Copy a way of editing, never a person: not their name, face, logo or footage.
+Don't change these four: add one, in your private folder. There are two ways.
+
+**Stand on one of the four** when you want other colours, another figure or other words. It holds only what is different, so it also gets every improvement of the original. `private/styles/acme/acme.py`:
+
+```python
+"""Acme: the Mascot style in our colour, with our figure."""
+import os, sys; sys.path.insert(0, os.environ["STUDIO"] + "/styles/mascot"); from mascot import *
+
+class Acme(Mascot):
+    def __init__(self, project, **k): super().__init__(project, **{"color": brand("#0F9D58"), **k})
+```
+A video uses it with `sys.path.insert(0, os.environ["RETOOK_HOME"] + "/styles/acme"); from acme import *` and `D = Acme(P)`. In Red Stage you can set the theme and the fonts like this (`theme=`, `main=`, `accent_font=`).
+
+**Make a copy** when you want to change the drawings: `cp -R studio/styles/red-stage private/styles/acme`, then change the copy. It works from there as it is, but it no longer gets the improvements of the original. Another main colour for Red Stage is real work: its red is drawn into the pictures in several shades, so look at every scene afterwards.
+
+Next to the code, `STYLE.md` says what it is for and what is different. A line in `private/NOTES.md` makes Claude find it.
+
+**From something you like:** put reels in `private/references/`; `studio/measure` turns them into numbers to start from ([how](tools/measure/README.md)). Copy a way of editing, never a person: not their name, face, logo or footage.
+**Useful for everybody?** Offer it here ([CONTRIBUTING.md](CONTRIBUTING.md)), without your names and pictures.
+
+## What stays private
+- Git ignores `private/`. It is also a git repository of its own, so git here cannot take a file from it, not even with `git add -f`, and `git clean -fdx` leaves it alone. (`git clean -ffdx`, with two f, deletes it.)
+- Before each commit and each push, a check on your computer looks for files of that folder and for the words in `private/never-public.txt`: in the changed lines, file names, messages, the author and the branch name. It stops when it finds one. The list starts empty: add your names. It cannot look into pictures.
+- There is no copy of it anywhere else, so back it up yourself. A private repository works for styles, notes and pictures; footage, voices and videos are left out there.
 
 ## Update
 ```bash
 git -C ~/retook-editor pull --ff-only && bash ~/retook-editor/studio/setup.sh
 ```
-Your folder is not touched. Look at the stills of one of your videos afterwards.
+Your private folder is not touched. Look at the stills of one of your videos afterwards.
 
-To uninstall, delete the repository folder and the links to it: `~/.claude/skills/ghost-editor`, `~/.claude/skills/zernio-publish`, `~/.agents/skills/zernio-publish`, `~/.codex/skills/ghost-editor` and `~/.cache/mlxw-turbo`. The renderer's Chrome is in `~/.cache/hyperframes`, the Arabic speech model in `~/.cache/huggingface`; other programs may use those two as well. Your own folder holds your videos: look inside before you delete it.
+**To uninstall, first move `private/` somewhere else:** it holds your videos and styles. Then delete the repository folder and the links to it: `~/.claude/skills/ghost-editor`, `~/.claude/skills/zernio-publish`, `~/.agents/skills/zernio-publish`, `~/.codex/skills/ghost-editor` and `~/.cache/mlxw-turbo`. The renderer's Chrome is in `~/.cache/hyperframes`, the Arabic speech model in `~/.cache/huggingface`; other programs may use those two as well.
 
 ## Licences
 The code: MIT, like the editor (`../LICENSE`). Fonts, 3D, sounds and what the styles were studied from: [CREDITS.md](CREDITS.md).

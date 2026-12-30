@@ -1,0 +1,21 @@
+#!/bin/bash
+# Your private folder: makes it, or adds what is missing, and says where it is. Safe to run again: it never changes a file that is there.
+#   studio/private
+# It also installs the check that stops a commit or a push with private files or words in it (tools/private/guard.sh). setup.sh runs this.
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+H="$RETOOK_HOME"; T="$STUDIO/tools/private"
+mkdir -p "$H/styles" "$H/assets" "$H/references" "$H/projects"
+for f in README.md NOTES.md never-public.txt; do [ -e "$H/$f" ] || cp "$T/starter/$f" "$H/$f"; done
+[ -e "$H/.gitignore" ] || cp "$T/starter/gitignore" "$H/.gitignore"
+# inside the repository it is a repository of its own: git around it can then not take a file from it, and "git clean" leaves it alone
+case "$H/" in "$S"/*) command -v git >/dev/null && { [ -e "$H/.git" ] || git -C "$H" init -q; };; esac
+echo "your private folder: $H"
+
+git -C "$S" rev-parse --git-dir >/dev/null 2>&1 || exit 0      # downloaded without git: nothing to commit or push
+git -C "$S" config --local retook.home "$H"
+if [ -n "$(git -C "$S" config core.hooksPath)" ]; then echo "NOTE: git takes its hooks from $(git -C "$S" config core.hooksPath) here, so the check before a push was not installed. To use it, call $T/guard.sh from your pre-commit and pre-push there."; exit 0; fi
+cd "$S" || exit 1; K="$(git rev-parse --git-path hooks)"; mkdir -p "$K"; K="$(cd "$K" && pwd -P)"
+for h in pre-commit pre-push; do
+  if [ -e "$K/$h" ] && ! grep -q "retook-guard" "$K/$h"; then echo "NOTE: $K/$h is yours and was left as it is. To use the check, call $T/guard.sh $h from it."
+  else cp "$T/guard.sh" "$K/$h" && chmod +x "$K/$h"; fi
+done

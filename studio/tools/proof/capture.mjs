@@ -5,7 +5,7 @@
 // Rules: README.md next to this file. It never clicks, signs in, accepts cookies or gets round a bot check: such a page fails, then ask the user for a screenshot.
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
-const G = process.env.RETOOK_HOME || path.join(os.homedir(), "retook-videos"), DSF = 3, RATIO = .7;
+const G = process.env.RETOOK_HOME, DSF = 3, RATIO = .7;
 const die = (m, c = 1) => { console.error("✗ " + m); process.exitCode = c; throw new Stop(); }; class Stop extends Error {}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

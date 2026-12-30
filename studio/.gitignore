@@ -1,4 +1,4 @@
-# written by setup.sh --home: where your own folder is
+# written by setup.sh --home: where your private folder is
 /.home
 __pycache__/
 *.pyc

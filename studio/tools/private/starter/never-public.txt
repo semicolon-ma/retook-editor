@@ -1,0 +1,3 @@
+# Names and words that must never go into the public repository: your company, your clients, your project names.
+# One a line; capitals don't matter. A word also counts inside a longer one; for the whole word only, write \bword\b.
+# Before each commit and each push, a check on your computer looks for them and stops when it finds one.

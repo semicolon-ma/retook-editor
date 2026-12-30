@@ -1,11 +1,11 @@
 #!/bin/bash
 # Set up the studio tools on a Mac with Apple Silicon. Safe to run again: it skips what is already there.
 #   git clone https://github.com/semicolon-ma/retook-editor ~/retook-editor
-#   bash ~/retook-editor/studio/setup.sh                    about 4 GB, into ~/retook-videos
-#   bash ~/retook-editor/studio/setup.sh --home <folder>    your own folder somewhere else: videos, settings and downloads go there
+#   bash ~/retook-editor/studio/setup.sh                    about 4 GB, into your private folder ~/retook-editor/private, which git ignores
+#   bash ~/retook-editor/studio/setup.sh --home <folder>    your private folder somewhere else: your styles, videos, settings and the downloads go there
 #   bash ~/retook-editor/studio/setup.sh --cutout           also the person cut-out (2.4 GB more): needed for the final look of Red Stage
 #   bash ~/retook-editor/studio/setup.sh --arabic           also the Arabic speech model (2.4 GB more): better for Darija, needed for podcasts in Arabic
-# The options can be combined. Nothing of yours is uploaded. Outside the two folders it adds: links in ~/.claude, ~/.agents, ~/.codex (with Codex) and ~/.cache/mlxw-turbo,
+# The options can be combined. Nothing of yours is uploaded. Outside this repository and your private folder it adds: links in ~/.claude, ~/.agents, ~/.codex (with Codex) and ~/.cache/mlxw-turbo,
 # the Chrome that renders the videos in ~/.cache/hyperframes, and with --arabic the speech model in ~/.cache/huggingface.
 set -euo pipefail
 cutout=; arabic=; home=
@@ -22,11 +22,11 @@ miss=(); for t in "ffmpeg ffmpeg" "node node@22" "uv uv" "git git"; do command -
 [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ] || stop "Node 22 or newer is needed (this is $(node -v)).  brew install node@22"
 if [ -n "$home" ]; then
   mkdir -p "$home"; home="$(cd "$home" && pwd -P)"
-  case "$home/" in "$R"/*) stop "choose a folder outside $R: your videos must not end up in the repository.";; esac
+  case "$home/" in "$R"/private/) ;; "$R"/*) stop "inside $R only the folder private/ is kept out of git. Choose that one, or a folder somewhere else.";; esac
   printf '%s\n' "$home" > "$D/.home"; export RETOOK_HOME="$home"
 fi
 RETOOK_HOME="${RETOOK_HOME:-}"; set +u; source "$D/env.sh"; set -u
-H="$RETOOK_HOME"; echo "the editor: $R"; echo "your folder: $H"
+H="$RETOOK_HOME"; echo "the editor: $R"; "$D/private"
 
 say "2/6 Python packages"
 [ -x "$H/venv/bin/python" ] || uv venv --quiet --python 3.11 "$H/venv"

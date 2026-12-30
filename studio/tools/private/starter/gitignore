@@ -1,0 +1,22 @@
+# For a private copy of this folder: footage, voices, finished videos and downloads stay on your computer
+/venv/
+/venvs/
+/models/
+/cache/
+/sounds/
+/projects/**/assets/
+/projects/**/build/
+/projects/**/finals/
+/projects/**/.hyperframes/
+/projects/*/index.html
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
