@@ -1,0 +1,12 @@
+#!/bin/bash
+# studio/check <project> ...   checks each finished preview (streams, loudness, black or frozen picture, last frame) and makes build/full.jpg
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+one(){ "$STUDIO/run" "cd \"\$RETOOK_HOME/projects/$1\" && F=\$(ls finals/*preview*.mp4 | head -1) && {
+ echo \"== \$F  \$(du -h \"\$F\" | cut -f1)\"
+ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_frames -of compact \"\$F\"
+ ffmpeg -hide_banner -nostats -i \"\$F\" -vf 'blackdetect=d=0.05:pix_th=0.06,freezedetect=n=-60dB:d=0.7' -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):|black_start|freeze_(start|duration)' | tail -12
+ ffmpeg -v error -y -i \"\$F\" -vf 'fps=2,scale=180:-2,tile=16x6' -frames:v 1 -update 1 build/full.jpg
+ ffmpeg -v error -sseof -0.1 -i \"\$F\" -vf 'scale=1:1,format=gray' -frames:v 1 -f rawvideo - | od -An -tu1 | head -1 | sed 's/^/last frame brightness/'
+ }" > "$RETOOK_HOME/cache/check-$1.txt" 2>&1; }
+for p in "$@"; do one "$p" & done; wait
+for p in "$@"; do cat "$RETOOK_HOME/cache/check-$p.txt"; done

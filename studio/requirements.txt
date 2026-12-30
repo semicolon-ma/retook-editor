@@ -1,0 +1,12 @@
+# The Python packages of the studio (versions fit the editor's own scripts/venvs/*.txt). Installed by setup.sh into <your folder>/venv.
+numpy==2.4.6
+opencv-contrib-python==5.0.0.93
+pillow==12.3.0
+mediapipe==1.1.0
+scipy==1.17.1
+torch==2.14.1
+openai-whisper==20250625
+mlx==0.32.3
+mlx-whisper==0.4.3
+yt-dlp
+transcribe-cpp==0.6.0   # better transcripts in Arabic and Darija, with the model that setup.sh --arabic downloads

@@ -1,0 +1,28 @@
+"""Red Stage: the same scenes with other numbers of things in them, to see that nothing breaks (KT=dark|light)"""
+import os, sys; sys.path[:0] = [os.environ["STUDIO"] + "/tests", os.environ["STUDIO"] + "/styles/red-stage"]; import base; from redstage import *
+K = RedStage(base.project(), theme=os.environ.get("KT", "dark"), head=base.HEAD); K.layout([(0, "stage"), (47, "face")]); d = 2.1; N = [0]
+def go(f): a = N[0] * d; N[0] += 1; f(f"z{N[0]}", a, a + d - .04, lambda x: a + x)
+U = "assets/shot.jpg"
+go(lambda i, a, b, t: K.pipeline(i, a, b, [("bulb", "الفكرة", t(.2), None), ("user", "3 ديال الناس", t(.6), "green"), ("code", "عاد الكود", t(1), None), ("money", "بيع", t(1.3), "red")]))
+go(lambda i, a, b, t: K.pipeline(i, a, b, [("bulb", "الفكرة", t(.1), None), ("user", "الناس", t(.3), None), ("code", "الكود", t(.5), None), ("app", "التطبيق", t(.7), None), ("bug", "الثغرة", t(.9), "red"), ("check", "الباتش", t(1.1), None), ("money", "بيع", t(1.3), "green")]))
+go(lambda i, a, b, t: K.pipeline(i, a, b, [("bug", "الثغرة", t(.2), None), ("server", "السيرفر", t(.9), "red")]))
+go(lambda i, a, b, t: K.chips(i, a, b, [("تعليم", t(.2), "bulb"), ("ترفيه", t(.35), "play"), ("بيع", t(.5), "cart"), ("أخبار", t(.6), "globe")], pick=1, t_pick=t(1)))
+go(lambda i, a, b, t: K.chips(i, a, b, [("خلصهم دابا", t(.2)), ("تسنى حتى يجيو", t(.5))], pick=1, t_pick=t(1)))
+go(lambda i, a, b, t: K.rows(i, a, b, [("Cloudflare غير مؤقت", t(.2)), ("دير ميزاجور لـ PHP", t(.5)), ("سول الهوستينغ", t(.8)), ("PHP 8", t(1.1)), ("باك أب", t(1.4))], good=(0, 1, 2, 3)))
+go(lambda i, a, b, t: K.rows(i, a, b, [("PHP 5", t(.2)), ("PHP 7", t(.7))], bad=(0, 1), num=False, blur=False))
+go(lambda i, a, b, t: K.funnel(i, a, b, [("شافو", t(.2)), ("دخلو", t(.5)), ("جربو", t(.8)), ("خلصو", t(1.1))]))
+go(lambda i, a, b, t: K.hub(i, a, b, icon("server", 92), [("pen", "Software", t(.2), None), ("lock", "Cyber Security", t(.5), None), ("globe", "Web", t(.8), "red"), ("code", "API", t(1.1), None)]))
+go(lambda i, a, b, t: K.hub(i, a, b, burst(150), [("doc", "النص", t(.2), None), ("chat", "الصوت", t(.7), "green")]))
+go(lambda i, a, b, t: K.graph(i, a, b, "الزيارات", "70%", t(.7), up=False))
+go(lambda i, a, b, t: K.road(i, a, b, ["الفكرة", "الهوك", "القصة", "النهاية", "التعليقات"], now=1))
+go(lambda i, a, b, t: K.road(i, a, b, ["الفكرة", "الهوك", "القصة", "النهاية", "التعليقات"], now=4))
+go(lambda i, a, b, t: K.calendar(i, a, b, "شهر 8", [(1, 1, t(.3)), (12, 31, t(.7))], days=31))
+go(lambda i, a, b, t: K.brain(i, a, b, "الدماغ", [("clock", "الوقت", t(.4), None), ("bolt", "الاهتمام", t(.7), "green"), ("star", "الثقة", t(1), None)]))
+go(lambda i, a, b, t: K.brain(i, a, b))
+go(lambda i, a, b, t: K.audience(i, a, b, icon("server", 116), tag="السيرفر", t_red=t(.8)))
+go(lambda i, a, b, t: K.audience(i, a, b, tag="نتا", t_red=t(.4), t_pick=t(1.2)))
+go(lambda i, a, b, t: K.orbit(i, a, b, K.tile("zz1", 80, 80, "app", 160), [("user", t(.1)), (U, t(.3)), ("star", t(.5))], pick=2, t_pick=t(1)))
+go(lambda i, a, b, t: K.cta(i, a, b, "PHP 8.؟", t(.8), hint="الجواب", pic=U))
+go(lambda i, a, b, t: K.phone(i, a, b, inner='<div style="padding:90px 24px;color:#fff;font-size:44px">UI</div>', x=360, tag="جديد"))
+go(lambda i, a, b, t: K.email(i, a, b, "السلام خويا،", tone="green", rest=["غير بغيت نأكد معاك", "واش غدا مع 10 مزيان؟"]))
+K.caps(off=[(0, 48)]); K.finish_style()

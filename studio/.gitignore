@@ -1,0 +1,12 @@
+# written by setup.sh --home: where your own folder is
+/.home
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+.env
+.env.*

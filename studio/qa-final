@@ -1,0 +1,5 @@
+#!/bin/bash
+# studio/qa-final <project> ...   the editor's report on the full-quality file, without Gemini (render_report without B-roll vision + broll_qa --no-vision)
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"; cd "$RETOOK_HOME" || exit 1
+for p in "$@"; do "$STUDIO/slot" "cd \"\$RETOOK_HOME/projects/$p\" && F=\$(ls finals/*.mp4 | grep -vE 'preview|no music' | head -1) && env -u GEMINI_API_KEY python3 \$S/scripts/render_report.py \$PWD \"\$F\" --no-broll --no-html --out build/qa-render.json > build/qa-render.txt 2>&1; env -u GEMINI_API_KEY python3 \$S/scripts/broll_qa.py \"\$F\" --project \$PWD --no-vision --out build/qa-broll.json > build/qa-broll.txt 2>&1" & done; wait
+for p in "$@"; do echo "== $p"; grep -hiE "fail|warn|verdict|PASS$|Traceback|Error" "projects/$p/build/qa-render.txt" "projects/$p/build/qa-broll.txt" | cut -c1-260 | head -24; done

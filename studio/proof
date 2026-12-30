@@ -1,0 +1,5 @@
+#!/bin/bash
+# A real web page as proof in a video, with the quoted words located so that a scene can mark them. Rules: tools/proof/README.md
+#   studio/proof <project> <name> <url> --find "exact words on the page"
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+exec node "$STUDIO/tools/proof/capture.mjs" "$@"

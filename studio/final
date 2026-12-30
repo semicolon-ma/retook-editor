@@ -1,0 +1,14 @@
+#!/bin/bash
+# The final render of an approved reel: the full-quality video and its quality check. With a trials.json in the project also its five more full trial versions (tools/trials/TRIALS.md).
+#   studio/final <project name>            the video; and the trial versions when projects/<name>/trials.json is there
+#   studio/final <project name> --single   only the one video
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"; cd "$RETOOK_HOME" || exit 1
+N="${1:?project name}"; P="projects/$N"; B="$P/build/preview.json"; T="python3 \$STUDIO/tools/trials/trials.py"; one=
+[ -f "$B" ] || { echo "no $B: make the preview first"; exit 1; }
+if [ "$2" = "--single" ] || [ ! -f "$P/trials.json" ]; then one=1; else "$STUDIO/run" "$T prep $N --dry" || exit 1; fi
+new=$(ls -t "$P"/finals/*"(no music).mp4" 2>/dev/null | head -1)
+if [ -n "$new" ] && [ "$new" -nt "$P/index.html" ]; then echo "final is current: $new"; else
+  "$STUDIO/slot" "cd \"\$RETOOK_HOME/$P\" && python3 \$S/scripts/finals.py render --batch build/preview.json && python3 \$S/scripts/finals.py qa --batch build/preview.json" || exit 1
+fi
+[ -z "$one" ] || exit 0
+"$STUDIO/run" "$T build $N" && "$STUDIO/slot" "$T render $N" && { "$STUDIO/run" "$T check $N"; c=$?; "$STUDIO/slot" "$T listen $N"; exit $c; }

@@ -1,0 +1,17 @@
+"""Red Stage Podcast: every drawing of its own, one ready picture, one moving graphic, one scene of Red Stage and one page that stays (English)"""
+import os, sys; sys.path[:0] = [os.environ["STUDIO"] + "/tests", os.environ["STUDIO"] + "/styles/red-stage-podcast"]; import base; from vectors import *
+K = Vector(base.project(), lang="en"); d, n = 3.2, iter(range(99)); t = lambda: (lambda i: (1 + i * d, 1 + i * d + d))(next(n))
+a, b = t(); K.under(a, b, "Perfect", "Real", a + .5, a + 1.4)
+a, b = t(); K.stairs(a, b, (a + .6, a + 2), "The top", a + 2)
+a, b = t(); K.roots(a, b, a + .5, a + 1.2, a + 1.8)
+a, b = t(); K.clock(a, b, a + .6, a + 1.8)
+a, b = t(); K.paper(a, b, "100", "88", a + .5, a + 1.4, head="The test")
+a, b = t(); K.theone(a, b, a + 1)
+a, b = t(); K.heroes(a, b, ("First", a + .4), ("Second", a + .9), a + 1.8)
+a, b = t(); K.weight(a, b, "100 kg", (a + .6, a + 1.2))
+a, b = t(); K.bulb(a, b, "100 W", a + .5, dim=("30 W", a + 1.7))
+a, b = t(); K.lasts(a, b, ("Fast", a + .4, a + 1.6), ("Slow", a + .7, a + 2))
+a, b = t(); K.red("pic", a, b, "open-lock", times=[a + .7, a + 1.3])
+a, b = t(); K.red("move", a, b, "startup-iceberg", times=[a + .5, a + 1, a + 1.5, a + 2])
+a, b = t(); K.camera(K.red("compare", a, b, "Sorry to bother you", "Hi Sam,", ["quick question", "before Friday?"], t_turn=a + 1.6)).look(a + .5, (540, 370), 1.2)
+K.caps(["The *words* / of the voice."]); K.finish_style(names=False)

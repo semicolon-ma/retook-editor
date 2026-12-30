@@ -1,0 +1,4 @@
+#!/bin/bash
+# What it does and how to call it: the top of tools/motion-check.py
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+exec python3 "$STUDIO/tools/motion-check.py" "$@"

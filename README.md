@@ -19,6 +19,17 @@
 
 </div>
 
+## This copy: Retook Editor
+
+A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here. New, in [studio/](studio/README.md):
+
+- three more styles: **Red Stage**, **Red Stage Podcast** and **Daylight**;
+- videos in **Arabic and Darija**, English and French;
+- graphics that move like a camera, real web pages as proof, 3D objects;
+- a **look check**, so that a style stays as it is while everybody improves the tool ([how we work together](studio/CONTRIBUTING.md)).
+
+To install this copy, follow [studio/README.md](studio/README.md#set-it-up). The install steps further down are those of the original.
+
 ## Raw take in, reels out
 
 <img src="docs/media/raw-to-ready.gif" width="100%" alt="Left: my raw phone take at 10x speed while a counter climbs to try 14 of the last line. Right: that same last line in five finished styles: Clean OS, Seoul list, Face RESULT, Kinetic doc and Product page.">

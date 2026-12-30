@@ -1,0 +1,9 @@
+#!/bin/bash
+# Run commands with the studio's own Python, models and caches (env.sh), in bash. $S = the editor, $STUDIO = this folder, $RETOOK_HOME = your folder.
+#   studio/run 'python3 $S/scripts/face_track.py in.mp4 --out face.json'
+#   studio/run <<'CMD'        (several lines)
+#   ...
+#   CMD
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+if [ $# -gt 0 ]; then cmd="$*"; else cmd="$(cat)"; fi
+exec bash -c "$cmd"

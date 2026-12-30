@@ -1,0 +1,5 @@
+#!/bin/bash
+# Measure how a video is edited (cuts, zooms, captions, pace, colours), on your computer only. How to use the result: tools/measure/README.md
+#   studio/measure <study name> <video> [<video> ...] [--lang ar]
+q=(); for a in "$@"; do case "$a" in -*|*://*) ;; *) [ -f "$a" ] && a="$(cd "$(dirname "$a")" && pwd)/$(basename "$a")";; esac; q+=("$(printf '%q' "$a")"); done
+exec "$(dirname "${BASH_SOURCE[0]}")/slot" "python3 \$STUDIO/tools/measure/measure.py ${q[*]}"

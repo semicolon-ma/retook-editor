@@ -1,0 +1,5 @@
+#!/bin/bash
+# Make a small or soft still picture sharp enough for the video, on your computer. Not for faces or text. Rules: tools/sharpen/README.md
+#   studio/sharpen <picture> [<picture> ...] [--long 2160]      -> <name>.sharp.png + <name>.sharp.check.jpg
+q=(); for a in "$@"; do case "$a" in -*) ;; *) [ -f "$a" ] && a="$(cd "$(dirname "$a")" && pwd)/$(basename "$a")";; esac; q+=("$(printf '%q' "$a")"); done
+exec "$(dirname "${BASH_SOURCE[0]}")/slot" "python3 \$STUDIO/tools/sharpen/sharpen.py ${q[*]}"
