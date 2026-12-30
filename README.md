@@ -21,14 +21,58 @@
 
 ## This copy: Retook Editor
 
-A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here. New, in [studio/](studio/README.md):
+A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here, plus three new styles, videos in Arabic and Darija, and more tools in [studio/](studio/README.md).
 
-- three more styles: **Red Stage**, **Red Stage Podcast** and **Daylight**;
-- videos in **Arabic and Darija**, English and French;
-- graphics that move like a camera, real web pages as proof, 3D objects;
-- a **look check**, so that a style stays as it is while everybody improves the tool ([how we work together](studio/CONTRIBUTING.md)).
+### Three new styles
 
-To install this copy, follow [studio/README.md](studio/README.md#set-it-up). The install steps further down are those of the original.
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><b>Red Stage</b><br><br><img src="studio/media/red-stage.gif" width="100%" alt="Red Stage: a black stage with an email that gets a stamp, a line cut in two, a card that turns from red to green and a glowing red map, each above a speaker in a window."><br><br>Explain, teach or list something<br><i>Arabic, English and other languages</i><br><a href="studio/styles/red-stage/STYLE.md">Guide</a> · <a href="studio/styles/red-stage/scenes-dark.jpg">all pictures</a></td>
+<td align="center" valign="top" width="33%"><b>Red Stage Podcast</b><br><br><img src="studio/media/red-stage-podcast.gif" width="100%" alt="Red Stage Podcast: a speaker with big captions, then full pages with a red mountain, stairs and a tree with red roots while the words appear."><br><br>Turn a long episode into short clips<br><i>English; Arabic is still new</i><br><a href="studio/styles/red-stage-podcast/STYLE.md">Guide</a> · <a href="studio/styles/red-stage-podcast/drawings.jpg">drawings</a></td>
+<td align="center" valign="top" width="33%"><b>Daylight</b><br><br><img src="studio/media/daylight.gif" width="100%" alt="Daylight: a pale wall in sunlight with a sum about three homes, a phone ringing at night, a person with four hats and a house full of tools, above a speaker in an arched door."><br><br>For hosts and small companies<br><i>French</i><br><a href="studio/styles/daylight/STYLE.md">Guide</a> · <a href="studio/styles/daylight/pictures.jpg">all pictures</a></td>
+</tr>
+</table>
+
+<sub>The person is a drawing, so that nobody real is in this repository. In your video, it is you.</sub>
+
+### How to use them
+
+**1. Install it once.** You need a Mac with Apple Silicon (M1 or newer), [Homebrew](https://brew.sh), [Claude Code](https://claude.com/claude-code) and about 8 GB free. Run these three lines one after the other in the Terminal:
+
+```bash
+brew install ffmpeg node@22 uv git
+```
+```bash
+git clone https://github.com/semicolon-ma/retook-editor ~/retook-editor
+```
+```bash
+bash ~/retook-editor/studio/setup.sh --cutout
+```
+
+For better captions in Arabic and Darija, add `--arabic` to the last line. The install steps further down this page are those of the original, without the new styles. Already have the original? Move `~/.claude/skills/ghost-editor` somewhere else first, so that Claude uses this copy.
+
+**2. Film yourself.**
+- **Red Stage:** hold the phone sideways, or stand further back, with a little space above your head.
+- **Daylight:** hold the phone upright.
+- **Podcast:** the whole episode as one file, best in 4K. One microphone per person helps.
+
+You can repeat a sentence as often as you like: the best take is kept.
+
+**3. Open a new session in Claude Code and say what you want.**
+
+| you want | say |
+|---|---|
+| an explainer | `Edit ~/Downloads/my-video.mov as Red Stage, dark` (or `light`) |
+| clips from a podcast | `Clip this podcast in Red Stage: ~/Downloads/episode.mp4` |
+| a video for hosts, in French | `Edit ~/Downloads/my-video.mov as Daylight` |
+| a real web page as proof | `Show the page https://... when I say the number` |
+| a change | `Make the first title shorter` |
+
+**4. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-videos/projects/<name>/finals`. Nothing is posted without your yes.
+
+**No video yet?** [Try a style with the drawn speaker](studio/examples/README.md).
+
+**Want to help?** Report a problem in [Issues](https://github.com/semicolon-ma/retook-editor/issues), or read [how we work together](studio/CONTRIBUTING.md): everybody can improve the tool, and a check makes sure the look of a style does not change by accident.
 
 ## Raw take in, reels out
 
