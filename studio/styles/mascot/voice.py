@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.realpath(__file__)); API = "http://127.0.0.1:1749
 def settings():
     """voice.json, yours or the one of the style, and where the transcriber is"""
     global C, MODEL
-    sys.path.insert(0, os.path.join(HERE, "..", "..", "kit")); import where
+    sys.path.insert(0, os.path.join(os.environ.get("STUDIO") or os.path.join(HERE, "..", ".."), "kit")); import where
     own = os.path.join(where.HOME, "mascot", "voice.json"); C = json.load(open(own if os.path.exists(own) else os.path.join(HERE, "voice.json"))); MODEL = os.path.join(where.MODELS, "whisper-turbo-mlx"); return where.project
 
 

@@ -34,3 +34,7 @@ library/toolchain/
 
 # Style library loops and posters (scripts/style_page.py previews; rebuilt from styles/registry.json, synced with the library)
 library/style-previews/
+
+# your private folder: your styles, assets, references, videos and settings (studio/private makes it). Nothing in it is ever part of this repository
+/private/
+/CLAUDE.local.md

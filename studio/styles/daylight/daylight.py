@@ -15,7 +15,7 @@ Files: daylight.py (this one: frame, titles, captions, door, sounds, timing), li
 """
 import glob, json, os, re, shutil, subprocess, sys
 HOME = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HOME, os.path.join(HOME, "..", "..", "kit")]
+sys.path[:0] = [HOME, os.path.join(os.environ.get("STUDIO") or os.path.join(HOME, "..", ".."), "kit")]
 from ar_kit import *            # noqa: F401,F403
 from storyboard import Board, Stories, View, bit, trace_      # noqa: F401  one page that stays: STYLE.md, "One page that stays"
 import ar_kit as AK

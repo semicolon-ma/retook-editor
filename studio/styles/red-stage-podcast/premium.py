@@ -14,7 +14,7 @@ tone: "light" | "dark" | "accent". enter: "zoom" (default: it fades in where it 
 Scenes: bars merge levels orbs number timeline graph obj pair photo person broll quick statement
 """
 import glob, json, math, os, re, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "kit")]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.environ.get("STUDIO") or os.path.join(HERE, "..", ".."), "kit")]
 from ar_kit import *            # noqa: F401,F403
 G = where.HOME
 import ar_kit as AK

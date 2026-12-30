@@ -10,7 +10,7 @@ It suits one function, one tip or one small story. It does not suit a video that
 - **See it all:** `poses.jpg` and `example.jpg` in this folder.
 - **Languages:** any in Latin letters (`"lang"` in the script). Not Arabic yet.
 
-**The robot is a stand-in.** This style ships no mascot of any brand. Bring your own (next section) and keep it in your own folder.
+**The robot is a stand-in.** This style ships no mascot of any brand. Bring your own (next section) and keep it in your private folder.
 
 **The look is locked:** the pale wall and floor, one accent colour, the fonts and sizes, 5 px outlines, the calm rules, the fixed places. `studio/looks` tells when a change alters it (`../../CONTRIBUTING.md`).
 **Chosen for each video:** the mascot, the colours, the drawings, the words, the music. Draw new things for each script.
@@ -18,9 +18,9 @@ It suits one function, one tip or one small story. It does not suit a video that
 All rules here are our own choice, made by judging previews and fixing what a viewer missed. How things move: `../../kit/MOTION.md`.
 
 ## Your own mascot
-Keep its files in `$RETOOK_HOME/mascot/`, never in this repository. Three ways, in `reel.py`:
+Keep its files in your private folder, in `private/mascot/` (`$RETOOK_HOME/mascot/`), never in the public part. Three ways, in `reel.py`:
 ```
-me = Picture("~/retook-videos/mascot/fox.png")                                   # one picture: it breathes, nods, walks and jumps
+me = Picture("~/retook-editor/private/mascot/fox.png")                           # one picture: it breathes, nods, walks and jumps
 me = Picture({"stand": ".../fox.png", "wave": ".../fox-wave.png"})                # a picture for each pose; a pose without one uses the first
 me = Figure(head=..., torso=..., arm=..., leg=..., face=my_eyes, poses={...})     # five shapes: arms, eyes and head move too
 ```

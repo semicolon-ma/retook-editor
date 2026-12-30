@@ -16,7 +16,7 @@ Files: redstage.py (this one: stage, titles, captions, sounds, scenes), drawings
 """
 import ast, itertools, math, os, re, sys
 HOME = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HOME, os.path.join(HOME, "..", "..", "kit")]
+sys.path[:0] = [HOME, os.path.join(os.environ.get("STUDIO") or os.path.join(HOME, "..", ".."), "kit")]
 from ar_kit import *            # noqa: F401,F403
 from storyboard import Board, Stories, View, bit, trace_      # noqa: F401  one page that stays: STYLE.md, "One page that stays"
 import motion as MO             # how everything moves : kit/MOTION.md
@@ -32,7 +32,7 @@ BL, BW = 140, 800               # big cards of free(): x 140 to 940
 BOARD = {"dark": (.82, 537), "light": (.73, 558)}      # the drawing board: its scale and its top edge. A drawing is about 740 to 800 px wide on the page and stands free on both sides
 PALE = .34                      # words that wait: the whole phrase stands there in this strength, each word turns on when it is said
 CX, CY = 540, 832               # the middle of the stage: graphics live between y 540 (under the title) and 1130 (over the caption)
-SOLID = os.path.join(HOME, "..", "..", "tools", "three", "solid.min.js")
+SOLID = os.path.join(os.environ.get("STUDIO") or os.path.join(HOME, "..", ".."), "tools", "three", "solid.min.js")
 TOP, FLOOR = 232, 1440          # nothing above / no text below (TikTok's text starts at 1440)
 CARD = {"y": 1400, "hair": 1336, "s": .60, "r": 42}
 ICON = I                        # the 28 icons (drawings.py): user cart mail doc check x play chat bolt clock pen list folder voice calendar target star money question server shield lock globe bug gov code bulb app

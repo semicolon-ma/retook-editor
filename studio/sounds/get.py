@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extra motion-graphics sounds, downloaded to your own folder:  studio/run 'python3 $STUDIO/sounds/get.py [--force]'
+"""Extra motion-graphics sounds, downloaded to your private folder:  studio/run 'python3 $STUDIO/sounds/get.py [--force]'
 
 mk:<id>  Mixkit, Sound Effects Free License (social posts, ads, commercial videos: yes; sharing the sound files themselves: no)
 fs:<id>  Freesound, only sounds whose own page says Creative Commons 0 (public domain); the page is checked on every download

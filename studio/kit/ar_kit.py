@@ -303,7 +303,7 @@ document.getElementById("o").textContent="INK"+JSON.stringify(r)+"END"}})()</scr
 
 
 def new_project(name):
-    """projects/<name> in your folder. Nothing is copied in: it stops and names what is missing (studio/README.md, "A new video")"""
+    """projects/<name> in your private folder. Nothing is copied in: it stops and names what is missing (studio/README.md, "A new video")"""
     p = os.path.join(where.PROJECTS, name); need = ["assets/wide.mp4", "assets/voice.wav", "build/words.cut.json", "build/lines.json", "build/face.json"]
     for d in ("assets", "build"): os.makedirs(os.path.join(p, d), exist_ok=True)
     miss = [f for f in need if not os.path.exists(os.path.join(p, f))]
