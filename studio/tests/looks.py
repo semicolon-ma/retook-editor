@@ -30,12 +30,13 @@ def scenes(name, lines):
     return got
 
 
-base.make(); old = json.load(open(SAVED)) if os.path.exists(SAVED) else {}; new, bad = {}, 0; h = lambda x: hashlib.sha1(x.encode()).hexdigest()[:8]
+if not glob.glob(os.path.dirname(STUDIO) + "/library/sfx/x-*.wav"): raise SystemExit("the sounds are not on this computer yet, and no page builds without them: bash studio/setup.sh")
+base.make(); old = json.load(open(SAVED)) if os.path.exists(SAVED) else {}; new, bad, broken = {}, 0, []; h = lambda x: hashlib.sha1(x.encode()).hexdigest()[:8]
 first = [j for j in ([x for x in J if x[1] != "daylight"][:1] + [x for x in J if x[1] == "daylight"][:1])]      # one of each length, then the others
 with ThreadPoolExecutor(5) as ex:
     done = {r[0]: r for r in ex.map(page, first)}; [base.keep(n) for n, x, e in done.values() if not e]; rest = {r[0]: r for r in ex.map(page, [j for j in J if j[0] not in done])}
     for name, lines, err in ({**done, **rest}[j[0]] for j in J):
-        if err: bad += 1; print(f"✗ {name}: does not build\n{err}"); continue
+        if err: bad += 1; broken.append(name); print(f"✗ {name}: does not build\n{err}"); continue
         new[name] = [h(x) for x in lines]
         if "--save" in flags: continue
         if name not in old: bad += 1; print(f"✗ {name}: not in looks.json yet"); continue
@@ -47,4 +48,5 @@ if "--save" in flags:
     json.dump({**old, **new}, open(SAVED, "w"), separators=(",", ":")); print(f"saved {len(new)} pages in tests/looks.json")
 if "--pictures" in flags:
     import overview; overview.make(J, base.ROOT, STUDIO)
+if broken: raise SystemExit(f"\n{len(broken)} pages do not build. Fix that first: it says nothing about the look yet.")
 if bad: raise SystemExit("\nThe look changed. Meant so? Show stills before and after (studio/CONTRIBUTING.md). Not meant? Take the change back.")
