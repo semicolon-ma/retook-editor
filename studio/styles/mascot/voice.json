@@ -1,0 +1,22 @@
+{
+  "engine": "mac",
+  "mac": {"en": "Samantha", "fr": "Thomas", "words_a_minute": 175},
+
+  "about_voicebox": "engine voicebox: install the app Voicebox (voicebox.sh), let it download Kokoro 82M, keep it open. voices = one Kokoro voice per language.",
+  "profile": "Mascot",
+  "voices": {"en": "am_michael", "fr": "ff_siwis"},
+  "seed": 1,
+  "app_effects": [],
+
+  "about_pitch": "both engines. Anything but 0 and 1 needs: brew install rubberband",
+  "pitch_semitones": 0,
+  "pace": 1,
+  "pitch_command": "rubberband -q -3 -p {pitch_semitones} -T {pace} in.wav out.wav",
+
+  "filter": "highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=8:release=120",
+  "loudness": {"I": -16, "TP": -1.5, "LRA": 11},
+  "output": {"rate": 48000, "channels": 1},
+
+  "about_say": "names the voice says wrong, written the way it says them right: whole words, only for the voice, never on the screen",
+  "say": {"en": {}, "fr": {}}
+}

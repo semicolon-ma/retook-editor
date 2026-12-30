@@ -29,5 +29,7 @@ def project(T=48.2):
 
 def keep(name):
     """the film a page has made is the same for every page of that length: keep it for the others"""
-    a = f"{ROOT}/{name}/assets/"; d = f"{BASE}/{float(open(a + 'plate_hold.mp4.params').read().split('|')[2]):.1f}"
+    a = f"{ROOT}/{name}/assets/"
+    if not os.path.exists(a + "plate_hold.mp4.params"): return                               # a style where nobody is filmed
+    d = f"{BASE}/{float(open(a + 'plate_hold.mp4.params').read().split('|')[2]):.1f}"
     if not os.path.exists(d): os.makedirs(d + ".new", exist_ok=True); [shutil.copy2(a + f, d + ".new/") for f in ("wide.mp4", "voice.wav", "plate_hold.mp4", "plate_hold.mp4.params")]; os.replace(d + ".new", d)

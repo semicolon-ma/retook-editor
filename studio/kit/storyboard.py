@@ -1,5 +1,5 @@
 """One page that stays: graphics are added to it, make room, hide, come back and turn to colour, while the view comes closer, slides on and goes back out.
-Shared by the studio styles (styles/red-stage, red-stage-podcast, daylight). The plan and the rules: STORYBOARD.md in this folder.
+Shared by the studio styles (styles/red-stage, red-stage-podcast, daylight, mascot). The plan and the rules: STORYBOARD.md in this folder.
 
     B = K.story("p1", 13.9, 27.7, {"a": (svg, 312, 460), "b": (svg, 312, 460), "card": (svg, 800, 420)})      # a part = its drawing around 0,0, its width and its height; drawn in this order, the last one on top
     B.put("a", 540, 372, 1.2)                        # there when the page opens

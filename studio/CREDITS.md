@@ -4,6 +4,7 @@
 - **How things move:** the measured curves in `kit/motion.py` and several planning rules come from [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) by Tejas Makwana, Apache License 2.0. The skill itself is not included; `studio/motion-check` uses it when it is installed (the animation library it brings along has its own licence).
 - **3D objects:** `tools/three/solid.min.js` contains [Three.js](https://threejs.org) 0.188, MIT, (c) three.js authors (`tools/three/LICENSE-three.txt`). The pictures in `styles/red-stage/pics/` were made with it for this repository.
 - **Picture sharpener:** [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), BSD 3-Clause, (c) 2021 Xintao Wang. Not included; `setup.sh` downloads it.
+- **Voices of the Mascot style:** not included. It can use the voices of macOS, or the free app [Voicebox](https://voicebox.sh) with the Kokoro voices, if you install it; look at their own terms before you publish. A change of pitch or pace uses [Rubber Band](https://breakfastquay.com/rubberband/) (GPL-2.0 or later, a separate program), only if you install it.
 - **Sounds:** not included; `setup.sh` downloads them. Source and licence of each one, and the author where the source names one: `sounds/manifest.json`; more in `sounds/README.md`.
 - **Logos and names** in the drawings (the logos of Claude, PostHog, Expo, OneSignal and Sentry; the names Airbnb, Booking, Abritel, WhatsApp and others) belong to their owners. They show what a line talks about; nobody here speaks for those companies.
 

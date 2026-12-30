@@ -6,7 +6,7 @@ Two things are true at the same time: everybody can improve the tool, and the lo
 Faster builds, clearer guides, fixes, new checks, more languages, new scenes and pictures **next to** the ones that are there. The test is simple: `studio/looks` stays quiet.
 
 ## The look of a style is locked
-`studio/looks` builds every scene, ready picture and moving graphic of the three styles with a drawn speaker, and compares the pages with the saved ones (`tests/looks.json`). The first time takes about a minute, then a few seconds.
+`studio/looks` builds every scene, ready picture and moving graphic of the four styles with a drawn speaker, and compares the pages with the saved ones (`tests/looks.json`). The first time takes about a minute, then a few seconds.
 
 ```bash
 studio/looks
@@ -37,6 +37,7 @@ You are then its owner. Give it a name that describes the look, not a person.
 ## Never in the repository
 - **Footage, voices, finished videos**, or pictures of real people: also not a frame of them in a test or an overview. Use the drawn speaker.
 - **Names, numbers and stories of a person, a client or a company**, except the product logos the drawings already have. Examples are made up and say so.
+- **Your mascot.** The Mascot style ships a robot that belongs to nobody. Yours, its voice settings and the drawings of your product stay in your own folder.
 - **Keys and passwords.** Sound files: most come from Mixkit, whose licence allows using them in a video but not passing the files on.
 - **Somebody else's brand or face** as a style. A way of editing can be learned from anybody; a person cannot be copied.
 
