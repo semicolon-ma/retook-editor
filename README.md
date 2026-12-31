@@ -7,7 +7,7 @@
 <p>A fork of <a href="https://github.com/kurbaitaev/ghost-editor"><b>kurbaitaev/ghost-editor</b></a>, the open-source AI video editor for Claude Code.<br>
 We add four styles, videos in Arabic and Darija, and a private folder for everything that is only yours.</p>
 
-[The four styles](#the-four-styles) · [Install](#install) · [Make a video](#make-a-video) · [Your private folder](#your-private-folder) · [The original](#the-original) · [Help us](#help-us)
+[The four styles](#the-four-styles) · [Install](#install) · [Set it up for you](#set-it-up-for-you) · [Make a video](#make-a-video) · [Your private folder](#your-private-folder) · [The original](#the-original) · [Help us](#help-us)
 
 </div>
 
@@ -67,6 +67,37 @@ bash ~/retook-editor/studio/setup.sh --cutout
 git -C ~/retook-editor pull --ff-only && bash ~/retook-editor/studio/setup.sh
 ```
 
+## Set it up for you
+
+The tool doesn't know your business yet. Open a new session in Claude Code and paste this. Claude asks about your business, your goal and what you like, then makes your [private folder](#your-private-folder) and puts everything in the right place:
+
+```text
+Set up my private folder, so that Claude has everything for my videos.
+The tool is in ~/retook-editor. Read studio/tools/private/SETUP.md there first and follow it.
+
+1. Ask me about these six things. One at a time, in my language, in simple words:
+   - my business: what it is, for whom, the web address
+   - my goal: what people should do after a video, where I post, in which language
+   - who is on screen: me, a colleague, a podcast, or nobody
+   - my files: logo, colours, fonts, product pictures, mascot
+   - my references: reels or brands I like, and what I like about them
+   - my rules: what must never be in a video, which names stay secret
+   "I don't have that" and "you choose" are good answers. Never invent a logo,
+   a mascot, a customer or a number for me.
+2. Show me the folders and files you want to make. Wait for my yes.
+3. Make them in my private folder. Copy my files, don't move or delete them.
+4. Write down what you learned, so that I never have to say it again.
+5. Then show me what is there, what is missing, which style fits my goal,
+   and one idea for my first video.
+
+Everything stays on my computer: don't commit, push or upload any of it.
+My language: English
+```
+
+- **Another language?** Change the last line, for example to `My language: français`. The questions come in that language.
+- **Have these ready, if they exist:** your logo (best as `.svg`), your colours, pictures of your product, your mascot (`.png` without a background), and one to three reels you like. You can drag the files into the chat. Nothing of this is a must.
+- **Something new later?** Say `Add my mascot ~/Downloads/fox.png to my brand` or `Set up a second brand in my private folder`.
+
 ## Make a video
 
 **1. Film yourself.**
@@ -108,9 +139,10 @@ retook-editor/                 the tool: public, the same for everybody
     │   ├── acme/              one folder for each brand or app
     │   │   ├── BRAND.md       its language, colours, fonts and rules
     │   │   ├── logo/
-    │   │   └── screens/
+    │   │   ├── mascot/        its figure, if it has one
+    │   │   └── screens/       pictures of the product
     │   └── my-podcast/
-    ├── mascot/                your own figure and voice for the Mascot style
+    ├── mascot/                your own voice settings for the Mascot style
     ├── references/
     │   └── calm-explainers/   one folder for each subject, with a line on what you like
     ├── styles/
@@ -141,7 +173,7 @@ Ask one question: what does it count for?
 | **names to keep secret** | `never-public.txt` | `Add "Acme" to the words that must never go public` |
 
 ### The best way to use it
-1. **Tell Claude, don't sort.** Say what a file is for. Claude puts it in the right folder and writes a line about it in `NOTES.md`.
+1. **Tell Claude, don't sort.** Start with [the prompt above](#set-it-up-for-you), later say what a file is for. Claude puts it in the right folder and writes a line about it in `NOTES.md`.
 2. **One folder for each brand, from the first day.** Then two brands never get mixed, and a video takes logo, colours and screens from one place only. Say which one it is about: `Edit this as Red Stage, for Acme`.
 3. **Fill in `NOTES.md` once.** Who speaks, for whom, in which language, and what you never want to see. It saves you from saying it again for every video.
 4. **Don't change the four styles, stand on them.** Your own style holds only what is different, so it still gets our improvements. [How to do it](studio/README.md#your-own-style)

@@ -25,6 +25,7 @@ bash ~/retook-editor/studio/setup.sh --cutout
 ```
 
 - Without `--cutout` it downloads 2.4 GB less, but Red Stage needs it for its final look (the head comes out over the window's edge). `--arabic` adds the Arabic speech model (2.4 GB). It is safe to run again.
+- **Your brand**: say "Set up my private folder". Claude asks six questions and sorts your logo, colours, mascot and references ([how](tools/private/SETUP.md)).
 - **Your private folder**: your styles, assets, references, videos, preferences and the downloads go to `~/retook-editor/private`, which git ignores (or to another place: `--home <folder>`). So you can update or share the tool without sharing what is yours. An older setup keeps its `~/retook-videos`.
 - Then open Claude Code and say: "edit ~/Downloads/my-video.mov as Red Stage".
 
