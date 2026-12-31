@@ -4,13 +4,15 @@ Everything that is yours goes here. Git ignores this folder, so it stays on your
 
 | put here | what |
 |---|---|
-| `assets/` | your logo, pictures, fonts, product screenshots |
+| `assets/<brand>/` | one folder for each brand or app: logo, pictures, fonts, product screenshots, and `BRAND.md` with its language, colours and rules |
 | `mascot/` | your own figure and voice settings for the Mascot style (`studio/styles/mascot/STYLE.md`) |
 | `references/` | what you like: reels, screenshots, your brand guide. One folder per subject, with a line in a text file about what you like in it |
 | `styles/<name>/` | your own styles: a guide `STYLE.md` and a builder (`studio/README.md`, "Your own style") |
 | `projects/<name>/` | your videos. The finished ones are in `finals/` |
 | `NOTES.md` | what Claude has to know about you and your videos. It reads this first |
 | `never-public.txt` | names and words that must never leave your computer |
+
+**Where does a thing belong?** Only for one video: in its project. For one brand: in its assets. For one way of editing: in your style. For every video: in `NOTES.md`.
 
 You don't have to sort anything yourself. Tell Claude: "Save this logo in my private folder", or "Look at my references and make a style like them".
 

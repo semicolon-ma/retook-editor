@@ -12,7 +12,7 @@ Claude reads this before it plans a video. Write in your own words, or say "reme
 *Name, for which videos, and its folder: `styles/<name>/STYLE.md`.*
 
 ## My assets
-*For example: `assets/logo.svg`, on the last page only.*
+*One folder for each brand or app. For example: `assets/acme/`: read `BRAND.md` there; the logo on the last page only.*
 
 ## My references
 *For example: `references/calm-explainers/`: I like the slow camera and the big numbers.*
