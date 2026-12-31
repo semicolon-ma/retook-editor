@@ -1,44 +1,53 @@
 <div align="center">
 
-<h1>ghost-editor</h1>
+<h1>Retook Editor</h1>
 
-<p>ghost-editor is a Claude video editor skill that turns a raw talking-head phone recording into a finished 1080x1920 reel.</p>
+<p><b>Film yourself, or only write a script. Claude edits the reel on your Mac.</b></p>
 
-<p><b>Three minutes of you stumbling through a script in.<br>A 30-second reel that looks paid-for out.</b></p>
+<p>A fork of <a href="https://github.com/kurbaitaev/ghost-editor"><b>kurbaitaev/ghost-editor</b></a>, the open-source AI video editor for Claude Code.<br>
+We add four styles, videos in Arabic and Darija, and a private folder for everything that is only yours.</p>
 
-<p>Open-source AI video editor for Claude Code. A skill that edits talking-head reels in 21 styles and renders on your Mac.</p>
-
-[![ghost-editor.dev](https://img.shields.io/badge/site-ghost--editor.dev-black?style=flat)](https://ghost-editor.dev)
-[![Stars](https://img.shields.io/github/stars/kurbaitaev/ghost-editor?style=flat&color=black)](https://github.com/kurbaitaev/ghost-editor/stargazers)
-[![MIT](https://img.shields.io/badge/license-MIT-black?style=flat)](LICENSE)
-[![Follow @kurbaitaev](https://img.shields.io/badge/follow-%40kurbaitaev-black?logo=x&style=flat)](https://x.com/kurbaitaev)
-
-<img src="docs/media/styles-grid.gif" width="100%" alt="34 tiles playing at once, each with its name underneath. Green dot: the 21 styles in the repo today (Clean OS, Seoul list, RESULT, stan style, Explainer, POV montage, Face RESULT, Kinetic doc, Whiteboard, Step Deck, Product page, Tactile paper, Caption News, News Package, Telestrator, Halftone Dossier, Swiss Grid, Data Story, Hologram HUD, Paper collage, Solomon). Purple: lab experiments from my own reels.">
-
-<sub>green: the 21 styles in the repo today &nbsp;·&nbsp; purple: lab, tried on my own reels</sub>
+[The four styles](#the-four-styles) · [Install](#install) · [Make a video](#make-a-video) · [Your private folder](#your-private-folder) · [The original](#the-original) · [Help us](#help-us)
 
 </div>
 
-## This copy: Retook Editor
-
-A fork of [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), made to be used and improved together. Everything of the original is here, plus four new styles, videos in Arabic and Darija, and more tools in [studio/](studio/README.md).
-
-### Four new styles
+## The four styles
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><b>Red Stage</b><br><br><img src="studio/media/red-stage.gif" width="100%" alt="Red Stage: a black stage with an email that gets a stamp, a line cut in two, a card that turns from red to green and a glowing red map, each above a speaker in a window."><br><br>Explain, teach or list something<br><i>Arabic, English and other languages</i><br><a href="studio/styles/red-stage/STYLE.md">Guide</a> · <a href="studio/styles/red-stage/scenes-dark.jpg">all pictures</a></td>
-<td align="center" valign="top" width="25%"><b>Red Stage Podcast</b><br><br><img src="studio/media/red-stage-podcast.gif" width="100%" alt="Red Stage Podcast: a speaker with big captions, then full pages with a red mountain, stairs and a tree with red roots while the words appear."><br><br>Turn a long episode into short clips<br><i>English; Arabic is still new</i><br><a href="studio/styles/red-stage-podcast/STYLE.md">Guide</a> · <a href="studio/styles/red-stage-podcast/drawings.jpg">drawings</a></td>
-<td align="center" valign="top" width="25%"><b>Daylight</b><br><br><img src="studio/media/daylight.gif" width="100%" alt="Daylight: a pale wall in sunlight with a sum about three homes, a phone ringing at night, a person with four hats and a house full of tools, above a speaker in an arched door."><br><br>For hosts and small companies<br><i>French</i><br><a href="studio/styles/daylight/STYLE.md">Guide</a> · <a href="studio/styles/daylight/pictures.jpg">all pictures</a></td>
-<td align="center" valign="top" width="25%"><b>Mascot</b><br><br><img src="studio/media/mascot.gif" width="100%" alt="Mascot: a small robot points at a stack of ten books, one opens into a page, the page becomes twelve and they close into a thick book, under words that turn dark when they are said."><br><br>Explain one thing without filming<br><i>English, French and other languages in Latin letters</i><br><a href="studio/styles/mascot/STYLE.md">Guide</a> · <a href="studio/styles/mascot/poses.jpg">poses</a></td>
+<td align="center" valign="top" width="25%"><b>Red Stage</b><br><br><img src="studio/media/red-stage.gif" width="100%" alt="Red Stage: a black stage with an email that gets a stamp, a line cut in two, a card that turns from red to green and a glowing red map, each above a speaker in a window."></td>
+<td align="center" valign="top" width="25%"><b>Red Stage Podcast</b><br><br><img src="studio/media/red-stage-podcast.gif" width="100%" alt="Red Stage Podcast: a speaker with big captions, then full pages with a red mountain, stairs and a tree with red roots while the words appear."></td>
+<td align="center" valign="top" width="25%"><b>Daylight</b><br><br><img src="studio/media/daylight.gif" width="100%" alt="Daylight: a pale wall in sunlight with a sum about three homes, a phone ringing at night, a person with four hats and a house full of tools, above a speaker in an arched door."></td>
+<td align="center" valign="top" width="25%"><b>Mascot</b><br><br><img src="studio/media/mascot.gif" width="100%" alt="Mascot: a small robot points at a stack of ten books, one opens into a page, the page becomes twelve and they close into a thick book, under words that turn dark when they are said."></td>
 </tr>
 </table>
 
-<sub>The person is a drawing, so that nobody real is in this repository. In your video, it is you. The robot is a stand-in too: bring your own mascot.</sub>
+<sub>The person is a drawing, so that nobody real is in this repository. In your video, it is you. The robot is a stand-in too: bring your own figure.</sub>
 
-### How to use them
+| | take it when | you give | language |
+|---|---|---|---|
+| **Red Stage** | you explain, teach or list something | a video of you | Arabic and Darija first; English and other languages in Latin letters |
+| **Red Stage Podcast** | you want short clips from a long episode | the whole episode | English; Arabic is still new |
+| **Daylight** | you speak to hosts, owners or small companies | a video of you | French |
+| **Mascot** | you want to explain one thing and nobody is filmed | a script | languages in Latin letters, not Arabic yet |
 
-**1. Install it once.** You need a Mac with Apple Silicon (M1 or newer), [Homebrew](https://brew.sh), [Claude Code](https://claude.com/claude-code) and about 8 GB free. Run these three lines one after the other in the Terminal:
+**Red Stage.** The idea is drawn on a stage at the top while you talk from a window at the bottom. Black, white and one red, on a dark or a light background. It brings 36 ready pictures, 54 moving graphics and 3D objects, and it can show a real web page with the words you quote marked. Not for a personal story told to the camera.
+[Guide](studio/styles/red-stage/STYLE.md) · scenes [dark](studio/styles/red-stage/scenes-dark.jpg) and [light](studio/styles/red-stage/scenes-light.jpg) · [pictures](studio/styles/red-stage/pictures.jpg) · [moving graphics](studio/styles/red-stage/moving.jpg)
+
+**Red Stage Podcast.** One episode goes in, several finished clips come out. The face carries the clip and every word is on screen. When a line describes something, a drawn page shows it. You choose from a list of the best moments first.
+[Guide](studio/styles/red-stage-podcast/STYLE.md) · [drawings](studio/styles/red-stage-podcast/drawings.jpg)
+
+**Daylight.** A bright wall in the sun, one drawn scene for each idea, and you in an arched door that opens to the full screen when you make a point. Its 54 pictures are about short stays and running a small company: keys, guests, cleaning, calendars, a founder's days.
+[Guide](studio/styles/daylight/STYLE.md) · [pictures](studio/styles/daylight/pictures.jpg)
+
+**Mascot.** A small figure explains one function, one tip or one small story on a pale wall. The voice is made on your Mac, or you record it yourself. Your own figure and your own colour go in; a robot stands in until then.
+[Guide](studio/styles/mascot/STYLE.md) · [poses](studio/styles/mascot/poses.jpg) · [a whole example](studio/styles/mascot/example.jpg)
+
+All four are calm: one picture stands for two or three spoken lines, things arrive when their word is said, then the picture rests. A [check](studio/CONTRIBUTING.md) makes sure that an update never changes the look of a style by accident.
+
+## Install
+
+You need a Mac with Apple Silicon (M1 or newer), [Homebrew](https://brew.sh), [Claude Code](https://claude.com/claude-code) on a paid Claude plan and about 8 GB free. Run these three lines one after the other in the Terminal:
 
 ```bash
 brew install ffmpeg node@22 uv git
@@ -50,17 +59,25 @@ git clone https://github.com/semicolon-ma/retook-editor ~/retook-editor
 bash ~/retook-editor/studio/setup.sh --cutout
 ```
 
-For better captions in Arabic and Darija, add `--arabic` to the last line. The install steps further down this page are those of the original, without the new styles. Already have the original? Move `~/.claude/skills/ghost-editor` somewhere else first, so that Claude uses this copy.
+- For better captions in Arabic and Darija, add `--arabic` to the last line.
+- Already have the original? Move `~/.claude/skills/ghost-editor` somewhere else first, so that Claude uses this copy.
+- **Update** later with the line below. Your private folder is not touched.
 
-**2. Film yourself.**
+```bash
+git -C ~/retook-editor pull --ff-only && bash ~/retook-editor/studio/setup.sh
+```
+
+## Make a video
+
+**1. Film yourself.**
 - **Red Stage:** hold the phone sideways, or stand further back, with a little space above your head.
 - **Daylight:** hold the phone upright.
-- **Mascot:** nothing to film. Write what should be said, or let Claude write it.
 - **Podcast:** the whole episode as one file, best in 4K. One microphone per person helps.
+- **Mascot:** nothing to film. Write what should be said, or let Claude write it.
 
 You can repeat a sentence as often as you like: the best take is kept.
 
-**3. Open a new session in Claude Code and say what you want.**
+**2. Open a new session in Claude Code and say what you want.**
 
 | you want | say |
 |---|---|
@@ -72,165 +89,79 @@ You can repeat a sentence as often as you like: the best take is kept.
 | a real web page as proof | `Show the page https://... when I say the number` |
 | a change | `Make the first title shorter` |
 
-**4. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-editor/private/projects/<name>/finals`. Nothing is posted without your yes.
-
-### Make it yours
-
-You have a **private folder** for everything that is only yours: `~/retook-editor/private`. The setup makes it. Git ignores it, so your logo, your references and your videos never become part of this public repository, also when you send us an improvement.
-
-| you want | say |
-|---|---|
-| your logo or pictures in your videos | `Save ~/Downloads/logo.svg in my private folder and show it on the last page` |
-| a look you like | `Save these three reels as references and make a style like them: ...` |
-| your own version of a style | `Make my own style from Mascot, with my figure and the colour #0F9D58` |
-| a rule for every video | `Remember for all my videos: never use blue` |
-| your names kept safe | `Add "My Company" to the words that must never go public` |
-
-| in the folder | what |
-|---|---|
-| `assets/`, `mascot/` | logo, pictures, fonts; your own figure for the Mascot style |
-| `references/` | reels, screenshots or a brand guide to learn from |
-| `styles/` | your own styles ([how they work](studio/README.md#your-own-style)) |
-| `projects/` | your videos |
-| `NOTES.md` | what Claude reads first about you and your videos |
-| `never-public.txt` | names that a check looks for before every commit and push. It stops when it finds one |
-
-**Keep a copy.** The folder is only on your computer, inside the folder of the tool: when you delete the tool, you delete it too. Say `Back up my private folder to a private repository`. Videos and voices are too big for that; copy those yourself.
-
-**Installed before 30 December 2026?** Your things stay in `~/retook-videos`, and everything works as before. Run `~/retook-editor/studio/private` once to add the new parts.
+**3. Look, then say yes.** Claude shows you a small preview first (for a podcast, first a list of the best moments to choose from). Say what to change, or say `Render it`. The finished video is in `~/retook-editor/private/projects/<name>/finals`. Nothing is posted without your yes.
 
 **No video yet?** [Try a style with a drawn speaker](studio/examples/README.md).
 
-**Want to help?** Report a problem in [Issues](https://github.com/semicolon-ma/retook-editor/issues), or read [how we work together](studio/CONTRIBUTING.md): everybody can improve the tool, and a check makes sure the look of a style does not change by accident.
+## Your private folder
 
-## Raw take in, reels out
-
-<img src="docs/media/raw-to-ready.gif" width="100%" alt="Left: my raw phone take at 10x speed while a counter climbs to try 14 of the last line. Right: that same last line in five finished styles: Clean OS, Seoul list, Face RESULT, Kinetic doc and Product page.">
-
-<img src="docs/media/pipeline.svg" width="100%" alt="How it works, animated: 33 spoken tries in a 2:57 raw take; the bad tries turn red and drop out; the best take of each line slides into a 0:30 reel; you approve a page with a frame at every cut; captions, scenes and sound fill in; the self-check ticks pauses, sound levels, caption size, B-roll budget and nothing on your face; then the finished reel.">
-
-<p align="center"><sub>FROM MY LAST BATCH: <b>21 reels in 3 h 40 min</b> on one Mac mini · <b>2 of its own mistakes caught</b> before delivery</sub></p>
-
-## Effects
-
-<img src="docs/media/effects-grid.gif" width="100%" alt="18 effects close up: route maps, live counters, big word captions, photo stacks, cut-out collage, hand-drawn board, paper with highlights, growing diagrams, search and reveal, kinetic type, screen callouts, chalk writing, step numbers, engraving with a lens, live app demo, life in weeks, product drop, B-roll with captions.">
-
-## I paid an editor once
-
-Same raw recording. The human edit on the left, ghost-editor on the right.
-
-https://github.com/user-attachments/assets/312f6910-a8a0-4424-9dd4-612cd079a2e7
-
-## Publish a reel
-
-Publish or schedule finished reels on Instagram, TikTok or YouTube Shorts with [Zernio](https://zernio.link/magomed-kurbaitaev).
-Your first two connected social accounts are free. No credit card required. [Pricing](https://zernio.com/pricing)
-
-[Connect Zernio](https://docs.zernio.com/mcp) once, then ask Ghost Editor to schedule your finished reel. Editing works without it. [Publishing skill](skills/zernio/SKILL.md)
-
-> Post my finished reel to Instagram and TikTok tomorrow at 10 AM. Show me the preview first.
-
-It runs a dry run first, shows you the file, accounts, caption and time, and posts only after your yes.
-
-## How do I edit a video with Claude Code?
-
-Use ghost-editor with a paid Claude plan to render video on your own Mac with Apple silicon. Browser chat alone cannot render the video; the skill runs local tools.
-
-## Can Claude edit a talking-head video into a reel?
-
-Yes, ghost-editor turns a raw talking-head phone recording with retakes and pauses into a finished 1080x1920 reel. It includes word-timed captions and motion graphics, with 21 styles.
-
-## Install
-
-Paste into [Claude Code](https://claude.com/claude-code) or [Codex](https://openai.com/codex) on your Mac:
+The tool is public. What you make with it is not. Everything that is only yours goes into one folder, `~/retook-editor/private`, and the setup makes it for you.
 
 ```text
-Install the ghost-editor skill: clone https://github.com/kurbaitaev/ghost-editor into ~/.claude/skills/ghost-editor (in Codex, also link it into ~/.codex/skills/ghost-editor) and follow its docs/INSTALL.md.
+retook-editor/                 the tool: public, the same for everybody
+├── studio/                    our four styles and their tools
+├── recipes/ ...               the styles of the original
+└── private/                   yours: only on your computer
+    ├── NOTES.md               what Claude reads first: who you are, your rules
+    ├── never-public.txt       your names, one a line: a check stops them
+    ├── assets/
+    │   ├── acme/              one folder for each brand or app
+    │   │   ├── BRAND.md       its language, colours, fonts and rules
+    │   │   ├── logo/
+    │   │   └── screens/
+    │   └── my-podcast/
+    ├── mascot/                your own figure and voice for the Mascot style
+    ├── references/
+    │   └── calm-explainers/   one folder for each subject, with a line on what you like
+    ├── styles/
+    │   └── acme/              one folder for each style of your own
+    └── projects/
+        └── first-video/       one folder for each video
+            ├── assets/        copies of what this video uses
+            └── finals/        the finished video
 ```
 
-Or install it as a Claude Code plugin, then ask Claude to "set up ghost-editor by following its docs/INSTALL.md":
+### A folder inside a folder: how it works
+`private/` lies inside the tool, but it does not belong to it. Think of a drawer with its own lock.
 
-```text
-/plugin marketplace add kurbaitaev/ghost-editor
-/plugin install ghost-editor@ghost-editor
-```
+- **Git skips it.** When you update the tool, push it or send us an improvement, nothing from `private/` goes along. Only a copy or a zip of the whole `retook-editor` folder takes it with it: send people the link to this page instead.
+- **It is a git repository of its own.** So there are two, one inside the other. A git command in `~/retook-editor` is about the tool, one in `~/retook-editor/private` is about your things. They never mix.
+- **A second check.** Before every commit and push of the tool, your computer looks for files of that folder and for the words in `never-public.txt`, and stops when it finds one. The list starts empty: add your names. It cannot look into pictures.
 
-It installs on your own computer, so the ChatGPT and Claude chat apps can't do it: they can't reach your Mac.
+### Where does a thing belong?
+Ask one question: what does it count for?
 
-Already installed? Update to the latest version (your own edits stay):
+| it counts for | put it in | say |
+|---|---|---|
+| **one video** | `projects/<video>/` | `Only in this video: make the title yellow` |
+| **one brand** | `assets/<brand>/` | `Add Acme to my assets: the logo is ~/Downloads/logo.svg, the colour is #0F9D58` |
+| **one way of editing** | `styles/<style>/` | `Make my own style from Mascot, with my figure and the colour #0F9D58` |
+| **something you like** | `references/<subject>/` | `Save these three reels as references and make a style like them: ...` |
+| **every video** | `NOTES.md` | `Remember for all my videos: never use blue` |
+| **names to keep secret** | `never-public.txt` | `Add "Acme" to the words that must never go public` |
 
-```bash
-git -C ~/.claude/skills/ghost-editor pull --ff-only && bash ~/.claude/skills/ghost-editor/scripts/link_skills.sh
-```
+### The best way to use it
+1. **Tell Claude, don't sort.** Say what a file is for. Claude puts it in the right folder and writes a line about it in `NOTES.md`.
+2. **One folder for each brand, from the first day.** Then two brands never get mixed, and a video takes logo, colours and screens from one place only. Say which one it is about: `Edit this as Red Stage, for Acme`.
+3. **Fill in `NOTES.md` once.** Who speaks, for whom, in which language, and what you never want to see. It saves you from saying it again for every video.
+4. **Don't change the four styles, stand on them.** Your own style holds only what is different, so it still gets our improvements. [How to do it](studio/README.md#your-own-style)
+5. **Let each video keep copies** of the logo and the pictures it uses. A new logo then doesn't change an old video.
+6. **Keep a second copy.** The folder is only on your computer: when you delete the tool, you delete it too. Say `Back up my private folder to a private repository`. Videos and voices are too big for that; copy those yourself.
 
-Then start a new session. From v0.4.1 on, Ghost Editor tells you when a newer version is out.
+**Want it somewhere else?** Add `--home ~/my-videos` to the setup line. **Installed before 30 December 2026?** Your things stay in `~/retook-videos`, and everything works as before. Run `~/retook-editor/studio/private` once to add the new parts. More: [what stays private](studio/README.md#what-stays-private).
 
-Then:
+## The original
 
-> Edit ~/Downloads/my-video.mov into a reel in Clean OS.
+This editor was made by [@kurbaitaev](https://x.com/kurbaitaev). The **21 styles** of the original, its effects and its tools are all in this copy too, and you ask for them the same way, for example `edit this in Clean OS`.
 
-> Make my video look like this reel: ~/Downloads/reel-i-love.mp4
+**[See them in the main repository: kurbaitaev/ghost-editor →](https://github.com/kurbaitaev/ghost-editor)**
 
-<details>
-<summary><b>The 21 styles you can ask for today</b></summary>
+There you find the demos, the list of styles, how it works and how to post a reel. Install with the lines on **this** page: the install of the original does not have the four styles. If this tool helps you, give the original a star as well.
 
-| ask | you get |
-|---|---|
-| `edit this in Clean OS` | an Apple-ad talking head that lives inside your phone |
-| `make a Seoul list` | a voice-over list over fast B-roll and white collage pages |
-| `edit this in RESULT style` | a warm podcast edit with navy cards and polaroids |
-| `edit this in stan style` | a tool tutorial with your screen behind your head |
-| `make an animated explainer` | no camera: a narrator and a world that draws itself |
-| `cut these POV clips into a reel` | smart-glasses or GoPro clips cut into a story |
-| `edit this in Face RESULT` | RESULT around your face: paper props, polaroids and quote cards beside you, never on you |
-| `make a kinetic doc` | a black-and-white archive documentary with one red accent, words popping on as you say them |
-| `edit this in Whiteboard` | a split screen: a marker board above draws each thought live, you below |
-| `make a Step Deck` | a numbered tips deck: giant italic numerals, word cards and prints cut between your face |
-| `edit this as a Product page` | a tool review laid out like a product page: real pictures, rebuilt UI, hairline drawings |
-| `edit this in Tactile paper` | your talk on printed paper that moves like stop-motion, with real page folds |
-| `edit this in Caption News` | big chunked captions, the keyword on a yellow block, source tags |
-| `make a News Package` | you as the anchor of a TV news segment |
-| `edit this in Telestrator` | freeze the frame and draw on it like a sports replay |
-| `make a Halftone Dossier` | a retro printed case file |
-| `edit this in Swiss Grid` | a strict grid poster with one red |
-| `make a Data Story` | pencil charts of real, sourced numbers |
-| `edit this in Hologram HUD` | a wireframe scan with target boxes |
-| `edit this in Paper collage` | key lines turn into vintage paper-and-engraving pictures on one red thread |
-| `edit this in Solomon style` | your face full screen with a small box of reaction pictures beside it |
-| `edit mine like this reel` | it studies a reel you love and edits yours the same way |
+## Help us
 
-Plus one-word presets: `clean`, `editorial`, `meme`, `cinematic`, `launch`, `kinetic`, `pop`.
-</details>
+Everybody can improve this copy. Report a problem in [Issues](https://github.com/semicolon-ma/retook-editor/issues), or read [how we work together](studio/CONTRIBUTING.md). For the tools behind the styles: [studio/README.md](studio/README.md).
 
-<details>
-<summary><b>What you need</b></summary>
+## Licence
 
-- [Claude Code](https://claude.com/claude-code) on a paid Claude plan. ghost-editor itself is free.
-- A Mac with Apple silicon. Windows 10/11 is a community port that has not been run on Windows since v0.3.0 (run the shell steps from Git Bash; see [docs/INSTALL.md](docs/INSTALL.md#windows)). Linux and Intel Macs are untested.
-- About 4 GB of disk; the install sets up ffmpeg, Node, Python, Whisper and OpenCV.
-- A free [Gemini API key](https://aistudio.google.com/apikey) for the B-roll check (the frames it checks go to Google). Without it, that check is skipped.
-- An ElevenLabs key, only for the explainer's narrator.
-
-A 60-second reel takes about 15 to 25 minutes of machine time on an M3 MacBook Air.
-</details>
-
-<details>
-<summary><b>Questions</b></summary>
-
-**How many styles?** 21 named styles in version 0.5.0. Older listings may show 7.
-
-**Is this Leanpub's GhostAI or Ghost's editor?** No. ghost-editor, also written Ghost Editor, edits videos. Leanpub's GhostAI is a set of Claude Code skills for writing books. ghost-editor is not related to the Ghost blogging platform, its editor or the `ghost-editor` npm package.
-
-**Languages?** Tested in English and Russian. The demos are in Russian because I post in Russian.
-
-**Can it make a style that isn't here?** Yes. Describe it or show it a reel and it writes the recipe. That's how the named styles were made.
-
-**Sounds and music?** Mixkit's free library, downloaded during the install, plus a pack of CC0 meme sounds that ships in the repo.
-
-More: [how it works](docs/HOW-IT-WORKS.md) · [every building block](docs/PLAYBOOK.md) · [licences](docs/THIRD_PARTY/README.md)
-</details>
-
----
-
-<p align="center">Code: MIT. The demo clips are me and my reels: watch, don't reuse. Reels you make are yours.<br>
-<b>Star it if it saved you an edit. Follow <a href="https://x.com/kurbaitaev">@kurbaitaev</a> for new styles.</b></p>
+The code is MIT, like the original ([LICENSE](LICENSE)). Fonts, 3D, sounds and sources: [our credits](studio/CREDITS.md) and [those of the original](docs/THIRD_PARTY/README.md). The clips in `docs/media` belong to the author of the original: watch, don't reuse. Reels you make are yours.

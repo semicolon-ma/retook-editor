@@ -15,7 +15,8 @@ first when the user says "Red Stage" (also for podcast clips), "Daylight" or "Ma
 page as proof, a style measured from other reels, or a change to one of these styles. Its commands run through `studio/run`, and videos go to the user's private folder.
 
 **The user's own things** are in their private folder: `private/` here, or where `studio/private` says. When it has a `NOTES.md`, read that first, before any video: it names their own styles (`styles/`), logos and pictures (`assets/`),
-examples they like (`references/`) and their rules. When they give you such a thing, save it there and write a line in `NOTES.md`. Never copy anything from it into the public part, never commit it here, and never go around the check that stops a push.
+examples they like (`references/`) and their rules. When they give you such a thing, save it there and write a line in `NOTES.md`. Never copy anything from the private folder into the public part, never commit it here, and never go around the check that stops a push.
+One folder for each brand or app: `assets/<brand>/`, with a `BRAND.md` (language, colours, fonts, rules). Read it before the plan, take logo, colours and screens only from there, and copy what a video uses into the video's own `assets/`. Several brands and not clear which one: ask.
 
 **Updates.** Once per session, before the first job, run `bash $S/scripts/update_check.sh`
 (silent when current). If it prints a line, tell the user; `scripts/update.sh` updates when they agree.

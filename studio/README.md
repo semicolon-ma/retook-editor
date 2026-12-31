@@ -1,6 +1,6 @@
 # The studio
 
-Four more editing styles for this editor, videos in Arabic, graphics that move like a camera, and the checks that keep a style looking the same. Everything here is an addition: the rest of the repository is the open-source editor [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), where only `README.md` and `SKILL.md` got a short pointer to this folder.
+Four more editing styles for this editor, videos in Arabic, graphics that move like a camera, and the checks that keep a style looking the same. Everything here is an addition: the rest of the repository is the open-source editor [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), where only `README.md` is our own and `SKILL.md` got a short pointer to this folder.
 
 | say | you get | guide |
 |---|---|---|
