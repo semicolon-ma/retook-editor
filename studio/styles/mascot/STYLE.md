@@ -18,15 +18,15 @@ It suits one function, one tip or one small story. It does not suit a video that
 All rules here are our own choice, made by judging previews and fixing what a viewer missed. How things move: `../../kit/MOTION.md`.
 
 ## Your own mascot
-Keep its files in your private folder, in `private/mascot/` (`$RETOOK_HOME/mascot/`), never in the public part. Three ways, in `reel.py`:
+Keep its files in your private folder, in the folder of your brand: `private/assets/<brand>/mascot/` (`$RETOOK_HOME/assets/<brand>/mascot/`), never in the public part. Three ways, in `reel.py`:
 ```
-me = Picture("~/retook-editor/private/mascot/fox.png")                           # one picture: it breathes, nods, walks and jumps
+me = Picture("~/retook-editor/private/assets/acme/mascot/fox.png")               # one picture: it breathes, nods, walks and jumps
 me = Picture({"stand": ".../fox.png", "wave": ".../fox-wave.png"})                # a picture for each pose; a pose without one uses the first
 me = Figure(head=..., torso=..., arm=..., leg=..., face=my_eyes, poses={...})     # five shapes: arms, eyes and head move too
 ```
 - **Picture:** PNG with a transparent ground, at least 840 px high, looking to the right (the graphics stand there). `D.arm` and `D.look` do nothing with it.
 - **Figure:** SVG paths around their own joints. `ROBOT` at the end of `figure.py` is a complete example; `python3 -c` a page with `me("a", pose, x)` for every pose and look at it before you make a video. Every name in `LOOKS` needs eyes.
-- Write it once as `$RETOOK_HOME/mascot/me.py` and import it in every reel.
+- Write it once as `me.py` next to those files and import it in every reel.
 - Use only a figure you own or may use.
 
 The poses of the stand-in: `stand wave point press think cheer oops shrug push hold sit sleep carry pull walk`. Its eyes: `open up content closed wink wide sad determined joy`. `me.hand("point", 246)` = where the hand is, for a thing that is held.

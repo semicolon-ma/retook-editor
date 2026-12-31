@@ -1,6 +1,6 @@
 """The mascot itself. The style moves whatever figure you give it; ROBOT is a stand-in, so that nothing of anybody's brand is in this repository.
 
-Three ways to bring your own. Keep it in your private folder ($RETOOK_HOME/mascot/), never in this one:
+Three ways to bring your own. Keep it in your private folder ($RETOOK_HOME/assets/<brand>/mascot/), never in this one:
 
     me = Figure(head=..., torso=..., arm=..., leg=..., face=eyes, poses={...})      # five shapes: everything moves (arms, eyes, head). ROBOT at the end of this file shows how
     me = Picture("fox.png")                                                         # one picture with a transparent ground: it breathes, nods, walks, jumps
